@@ -8,6 +8,9 @@
 
 import { nextSpeed, readSpeed, saveSpeedFor } from "@/lib/voice-speed";
 import Image from "next/image";
+import { Cormorant_Garamond } from "next/font/google";
+// 1 Dec 2026: an italic serif for the story lines, like the mockup's "Let Her Land" title.
+const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["italic", "normal"] });
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BITE_CSS, HomePrompt, MuteNote, Photo, StepBar, Voice, read, write } from "@/components/BiteKit";
 import { FreeEmailGate } from "@/components/FreeEmailGate";
@@ -1378,7 +1381,17 @@ function Cover() {
       <div className="mx-auto mt-5" style={{ maxWidth: 440 }}>
         <div data-testid="cover-story" className="text-center">
           <h2 className="font-display text-[30px] font-light leading-tight">{COPY.coverStoryHead}</h2>
-          {COPY.coverStory.map((t) => <p key={t} className="mt-3 text-[17px] leading-relaxed text-[#cfc8bb]">{t}</p>)}
+          <p className="mt-5 text-[17px] leading-relaxed text-[#cfc8bb]">{COPY.coverStoryOpen}</p>
+          <ul className="mt-4 grid gap-2.5" data-testid="story-list">
+            {COPY.coverStoryList.map((t) => (
+              <li key={t} className={`${serif.className} text-[27px] font-medium italic leading-tight text-[#f1ece2]`}>{t}</li>
+            ))}
+          </ul>
+          <div className="mx-auto mt-8 max-w-[22rem] border-y border-[#DDC98E]/60 py-6" data-testid="story-turn">
+            <p className="font-display text-[24px] font-semibold leading-snug text-[#f1ece2]">{COPY.coverStoryTurn[0]}</p>
+            <p className={`${serif.className} mt-1 text-[34px] font-semibold italic leading-tight text-[#DDC98E]`}>{COPY.coverStoryTurn[1]}</p>
+          </div>
+          <p className="mt-8 text-[17px] leading-relaxed text-[#cfc8bb]">{COPY.coverStoryEnd[0]} <b className="font-display font-semibold text-[#DDC98E]">{COPY.coverStoryEnd[1]}</b></p>
         </div>
         <p data-testid="cover-price" className="mt-3 flex flex-wrap items-baseline gap-x-2 text-[15px]"><s className="text-[#a79f90]">{COPY.priceWas}</s><span className="font-medium text-[#DDC98E]">{COPY.priceFree}</span></p>
         <button type="button" data-testid="begin" onClick={begin} className="lhl-press lhl-begin mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#DDC98E] font-display text-[18px] font-medium text-[#070707]">{COPY.begin}<span aria-hidden="true">↓</span></button>

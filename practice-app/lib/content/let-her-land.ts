@@ -81,11 +81,11 @@ export const COPY = {
   signupHead: "Get your Let Her Land",
   signupSub: "Type your first name and email, and it opens straight away. No password.",
   coverStoryHead: "She's already in you.",
-  coverStory: [
-    "Some mornings you can feel her. The woman who takes up space. Who says the thing. Who doesn't shrink when someone looks at her.",
-    "Then the day starts, and she goes quiet again.",
-    "Let Her Land is where you meet her on the page, then let her land in your body, so she stays.",
-  ],
+  // 1 Dec 2026 (Juliette: "list them separately, play with bold and different fonts... 'Then the day starts' NAILS why she needs this").
+  coverStoryOpen: "Some mornings you can feel her.",
+  coverStoryList: ["The woman who takes up space.", "Who says the thing.", "Who doesn't shrink when someone looks at her."],
+  coverStoryTurn: ["Then the day starts,", "and she goes quiet again."],
+  coverStoryEnd: ["Let Her Land is where you meet her on the page, then let her land in your body,", "so she stays."],
   coverInsideLines: [
     "My voice takes you to meet her, and through Touch Base.",
     "Questions that bring her out of your head and onto the page.",
