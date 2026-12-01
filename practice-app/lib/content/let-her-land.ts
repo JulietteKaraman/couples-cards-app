@@ -77,6 +77,9 @@ export const PHOTOS = {
 export const COPY = {
   // 21 Nov 2026 (Juliette: "why a free practice? It is a whole bundle"). The cover now matches the bundle mockup.
   // 1 Dec 2026 (Juliette: "make it look stronger", like Jessica Golden's Altar of Becoming page). Shown to her first.
+  signupKicker: "Free for the Already Her bundle",
+  signupHead: "Get your Let Her Land",
+  signupSub: "Type your first name and email, and it opens straight away. No password.",
   coverStoryHead: "She's already in you.",
   coverStory: [
     "Some mornings you can feel her. The woman who takes up space. Who says the thing. Who doesn't shrink when someone looks at her.",

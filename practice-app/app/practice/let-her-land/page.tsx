@@ -1689,7 +1689,7 @@ export default function LetHerLand() {
 
         {!opened && <Cover />}
 
-        <FreeEmailGate freebie="let-her-land">
+        <FreeEmailGate freebie="let-her-land" kicker={COPY.signupKicker} heading={COPY.signupHead} sub={COPY.signupSub} highlight>
           <Opened onOpen={onOpen} />
           {pos.part === 0 ? (
             <Hub name={name} fracs={fracs} dones={dones} resume={resume} open={open} partLabel={partLabel} />

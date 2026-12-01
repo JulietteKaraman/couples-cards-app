@@ -47,13 +47,19 @@ export function FreeEmailGate({
   freebie,
   fullPage = false,
   skipFrom,
-  children,
+  children, kicker, heading, sub, highlight,
 }: {
   freebie: Freebie;
   fullPage?: boolean;
   /** 26 Nov 2026 (Juliette): people who already gave their email elsewhere (the ManyChat TOUCH DM links with
    *  ?from=dm) are not asked twice. Remembered on the phone so a refresh doesn't ask either. */
   skipFrom?: string;
+  /** 1 Dec 2026 (Juliette: "is tell me where to find you the right way to say it, should that section pop a bit more"):
+   *  a page can give the box its own words and make it stand out. Other pages keep the defaults. */
+  kicker?: string;
+  heading?: string;
+  sub?: string;
+  highlight?: boolean;
   children: React.ReactNode;
 }) {
   const { user, loading } = useAuth();
@@ -114,9 +120,10 @@ export function FreeEmailGate({
     open === null ? (
       <div className="min-h-[320px]" aria-busy="true" />
     ) : (
-      <form onSubmit={submit} noValidate className="mt-8 rounded-[22px] border border-[#DDC98E]/25 bg-[#211e19] p-6">
-        <h2 className="font-display text-[28px] font-light leading-tight text-[#f1ece2]">Tell me where to find you</h2>
-        <p className="mt-2 leading-relaxed text-[#a79f90]">It opens straight away. No password.</p>
+      <form onSubmit={submit} noValidate data-testid="signup-box" className={highlight ? "mt-8 rounded-[22px] border-2 border-[#DDC98E] bg-[rgba(13,53,53,0.55)] p-6 shadow-[0_0_50px_-10px_rgba(221,201,142,0.75)]" : "mt-8 rounded-[22px] border border-[#DDC98E]/25 bg-[#211e19] p-6"}>
+        {kicker ? <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">{kicker}</p> : null}
+        <h2 className={`${kicker ? "mt-2 " : ""}font-display text-[28px] font-light leading-tight text-[#f1ece2]`}>{heading ?? "Tell me where to find you"}</h2>
+        <p className="mt-2 leading-relaxed text-[#a79f90]">{sub ?? "It opens straight away. No password."}</p>
         <div className="mt-5 grid gap-3">
           <input
             type="text"
