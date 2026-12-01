@@ -1376,18 +1376,64 @@ function Cover() {
       <h1 className="sr-only">{COPY.title}</h1>
       <p className="mx-auto mt-4 text-center text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]" style={{ maxWidth: 440 }}>{COPY.coverKicker}</p>
       <div className="mx-auto mt-5" style={{ maxWidth: 440 }}>
+        <div data-testid="cover-story" className="text-center">
+          <h2 className="font-display text-[30px] font-light leading-tight">{COPY.coverStoryHead}</h2>
+          {COPY.coverStory.map((t) => <p key={t} className="mt-3 text-[17px] leading-relaxed text-[#cfc8bb]">{t}</p>)}
+        </div>
         <p data-testid="cover-price" className="mt-3 flex flex-wrap items-baseline gap-x-2 text-[15px]"><s className="text-[#a79f90]">{COPY.priceWas}</s><span className="font-medium text-[#DDC98E]">{COPY.priceFree}</span></p>
         <button type="button" data-testid="begin" onClick={begin} className="lhl-press lhl-begin mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#DDC98E] font-display text-[18px] font-medium text-[#070707]">{COPY.begin}<span aria-hidden="true">↓</span></button>
         <div className="mt-6 rounded-3xl border border-[#DDC98E]/35 bg-[rgba(13,53,53,0.28)] p-5" data-testid="cover-parts">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">{COPY.coverInsideHead}</p>
           <ul className="mt-3 grid gap-2">
-            {COPY.coverInside.map((t) => (
-              <li key={t} className="flex gap-3 font-display text-[18px] font-light leading-snug"><span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#DDC98E]" />{t}</li>
+            {COPY.coverInside.map((t, i) => (
+              <li key={t} className="flex gap-3 font-display text-[18px] font-light leading-snug"><span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#DDC98E]" /><span>{t}{COPY.coverInsideLines[i] && <span className="mt-0.5 block font-sans text-[14px] leading-snug text-[#a79f90]">{COPY.coverInsideLines[i]}</span>}</span></li>
             ))}
             <li className="flex gap-3 font-display text-[18px] font-normal leading-snug text-[#DDC98E]"><span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#DDC98E]" />{COPY.coverGift}</li>
           </ul>
         </div>
         <p className="mt-5 text-[14px] text-[#a79f90]">{COPY.keepLine}</p>
+      </div>
+    </section>
+  );
+}
+
+// 1 Dec 2026 (Juliette: "make it look stronger like hers"): under the sign-up box, before she signs up. For you if,
+// two real screenshots, meet your guide, and one more way back up to the box.
+function CoverMore() {
+  const toForm = () => {
+    const el = document.querySelector<HTMLInputElement>('input[name="firstName"]');
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.focus({ preventScroll: true });
+  };
+  return (
+    <section data-testid="cover-more" className="mx-auto" style={{ maxWidth: 440 }}>
+      <div className="mt-12 rounded-3xl border border-[#DDC98E]/35 bg-[rgba(13,53,53,0.28)] p-5" data-testid="for-you">
+        <h2 className="font-display text-[26px] font-light leading-tight">{COPY.forYouHead}</h2>
+        <ul className="mt-4 grid gap-3">
+          {COPY.forYou.map((t) => (
+            <li key={t} className="flex gap-3 text-[16px] leading-snug text-[#f1ece2]"><span aria-hidden="true" className="mt-[3px] text-[#DDC98E]">✦</span>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <h2 className="mt-12 text-center font-display text-[24px] font-light leading-tight" data-testid="proof">{COPY.proofHead}</h2>
+      <div className="mt-5 grid gap-4">
+        {["/let-her-land/proof/attunement.jpg", "/let-her-land/proof/denise.jpg"].map((src) => (
+          <div key={src} className="overflow-hidden rounded-2xl border border-[#DDC98E]/30 bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt="A message from a woman Juliette has worked with" className="block w-full" loading="lazy" />
+          </div>
+        ))}
+      </div>
+      <div className="mt-12 flex flex-col items-center text-center" data-testid="guide">
+        <Image src={PHOTOS.me.src} alt={PHOTOS.me.alt} width={110} height={110} className="h-[110px] w-[110px] rounded-full border-[1.5px] border-[#DDC98E] object-cover" />
+        <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">{COPY.guideHead}</p>
+        {COPY.guide.map((t) => <p key={t} className="mt-3 text-[16px] leading-relaxed text-[#cfc8bb]">{t}</p>)}
+      </div>
+      <div className="mt-12 rounded-3xl border-[1.5px] border-[#DDC98E]/50 p-6 text-center" data-testid="cover-end">
+        <p className="font-display text-[30px] font-light">{COPY.endHead}</p>
+        <p className="mt-2 text-[15px] text-[#DDC98E]">{COPY.endLine}</p>
+        <button type="button" onClick={toForm} className="lhl-press mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#DDC98E] font-display text-[18px] font-medium text-[#070707]">{COPY.endButton}<span aria-hidden="true">↑</span></button>
       </div>
     </section>
   );
@@ -1658,6 +1704,7 @@ export default function LetHerLand() {
             </div>
           )}
         </FreeEmailGate>
+        {!opened && <CoverMore />}
       </div>
 
 

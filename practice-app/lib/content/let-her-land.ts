@@ -76,6 +76,37 @@ export const PHOTOS = {
 // ---------------------------------------------------------------------------
 export const COPY = {
   // 21 Nov 2026 (Juliette: "why a free practice? It is a whole bundle"). The cover now matches the bundle mockup.
+  // 1 Dec 2026 (Juliette: "make it look stronger", like Jessica Golden's Altar of Becoming page). Shown to her first.
+  coverStoryHead: "She's already in you.",
+  coverStory: [
+    "Some mornings you can feel her. The woman who takes up space. Who says the thing. Who doesn't shrink when someone looks at her.",
+    "Then the day starts, and she goes quiet again.",
+    "Let Her Land is where you meet her on the page, then let her land in your body, so she stays.",
+  ],
+  coverInsideLines: [
+    "My voice takes you to meet her, and through Touch Base.",
+    "Questions that bring her out of your head and onto the page.",
+    "So she lives in your body, and in your notebook.",
+    "One card a day, five minutes, my voice and a gong. Your answers stay on your phone.",
+  ],
+  forYouHead: "This is for you if…",
+  forYou: [
+    "You can feel a bigger version of you, and you keep her hidden.",
+    "You've done the inner work, and your body still braces when you're seen.",
+    "You're stepping into something new: a business, a body, a chapter, a love.",
+    "You want to stop shrinking when someone looks at you.",
+    "You want a few minutes a day that are only yours.",
+    "You're ready to be seen, starting with yourself.",
+  ],
+  proofHead: "What happens when a woman lets herself be seen",
+  guideHead: "Meet your guide",
+  guide: [
+    "I'm Juliette Karaman, Touch and Intimacy Expert. For 27 years I've been teaching people how to feel.",
+    "I made Let Her Land for the woman who can already see who she's becoming, and whose body hasn't caught up yet. Seeing her is the first step. Letting her land in your body is what makes her stay.",
+  ],
+  endHead: "Let her land.",
+  endLine: "Worth £104 / $131. Free for the Already Her bundle.",
+  endButton: "Open it",
   coverKicker: "Your gift in the Already Her bundle",
   coverInsideHead: "All in one app on your phone",
   coverInside: ["My Visibility Hypnosis & Attunement", "The Reinvention Journal", "Touch Base with my voice, and one touch from my Touch Map", "21 days of cards"],
