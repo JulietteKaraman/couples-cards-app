@@ -95,7 +95,11 @@ export default function TasteThirtyOneTouchPoints() {
           31 Touch Points · a taste
         </p>
 
-        <div className="relative mt-5 flex justify-center">
+        <p className={`${serif.className} mt-5 text-[22px] font-medium leading-snug text-[#f1ece2]`}>
+          This is what happened when ITV came to film a <em className="text-[#DDC98E]">celebrity couple</em> at my house.
+        </p>
+
+        <div className="relative mt-4 flex justify-center">
           {/* 28 Oct: 15 seconds of the ITV moment, with sound, tap to play (Juliette's call) */}
           <video
             src="/31-touch-points/taster-itv-feeding.mp4"
