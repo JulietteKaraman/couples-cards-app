@@ -190,7 +190,7 @@ export default function TasteThirtyOneTouchPoints() {
 
         {/* 2 Dec 2026, Juliette: "it should look more like Confessions... really beautiful". Photo cards, serif headline, gold ticks. */}
         <div className="relative mt-12 overflow-hidden rounded-3xl border border-[rgba(221,201,142,0.55)]">
-          <Image src="/31-touch-points/hand-along-jaw.jpg" alt="Alex's hand tracing Juliette's jaw, her eyes closed" fill sizes="(max-width: 640px) 100vw, 640px" className="object-cover" style={{ objectPosition: "50% 58%" }} />
+          <Image src="/31-touch-points/hand-along-jaw.jpg" alt="Alex's hand tracing Juliette's jaw, her eyes closed" fill sizes="(max-width: 640px) 100vw, 640px" className="origin-center scale-[1.08] object-cover" style={{ objectPosition: "50% 58%" }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.25)] via-[rgba(7,7,7,0.6)] to-[rgba(7,7,7,0.94)]" />
           <div className="relative flex min-h-[560px] flex-col justify-end p-7 text-left">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Want to feel more of that?</p>
