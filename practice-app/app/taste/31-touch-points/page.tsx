@@ -147,7 +147,12 @@ export default function TasteThirtyOneTouchPoints() {
 
         <Blocks blocks={afterB} dark />
 
-        <p className="mt-10 text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">What did you feel? A line each.</p>
+        {/* 2 Dec 2026, Juliette: explain why the tracking boxes are here. */}
+        <p className="mt-10 border-l-2 border-[#DDC98E] pl-4 text-[15px] leading-relaxed text-[#e6dfd1]">
+          This is how 31 Touch Points shows up on your phone every day, so you can track what&rsquo;s happening between you.
+        </p>
+
+        <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">What did you feel? A line each.</p>
         <div className="mt-3 space-y-3">
           {NOTES.map((n) => {
             const val = n.key === GIVER_KEY ? giverNote : receiverNote;
