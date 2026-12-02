@@ -97,7 +97,7 @@ export function Blocks({ blocks, dark = false, fresh = false }: { blocks: Conten
       {blocks.map((b, i) => {
         switch (b.kind) {
           case "p":
-            if (fresh && (b.emphasis === "bold" || b.emphasis === "accent")) {
+            if (fresh && (b.emphasis === "bold" || b.emphasis === "accent") && b.text.length <= 110) {
               return (
                 <p
                   key={i}
@@ -211,17 +211,17 @@ export function Blocks({ blocks, dark = false, fresh = false }: { blocks: Conten
                   line.emphasis === "bold" ? (
                     <p
                       key={li}
-                      className={`${fresh ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-base font-semibold "}font-display not-italic ${dark ? "text-ffy-cream" : "text-ffy-black"}`}
+                      className={`${fresh && line.text.length <= 110 ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-base font-semibold "}font-display not-italic ${dark ? "text-ffy-cream" : "text-ffy-black"}`}
                     >
-                      {fresh && <Dot />}
+                      {fresh && line.text.length <= 110 && <Dot />}
                       <span>{renderInline(line.text, dark)}</span>
                     </p>
                   ) : line.emphasis === "accent" ? (
                     <p
                       key={li}
-                      className={`${fresh ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-base font-semibold "}font-display not-italic ${dark ? "text-ffy-gold-pale" : "text-ffy-gold-deep"}`}
+                      className={`${fresh && line.text.length <= 110 ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-base font-semibold "}font-display not-italic ${dark ? "text-ffy-gold-pale" : "text-ffy-gold-deep"}`}
                     >
-                      {fresh && <Dot />}
+                      {fresh && line.text.length <= 110 && <Dot />}
                       <span>{renderInline(line.text, dark)}</span>
                     </p>
                   ) : (
@@ -259,13 +259,13 @@ export function Blocks({ blocks, dark = false, fresh = false }: { blocks: Conten
                       <p
                         key={li}
                         className={
-                          (fresh ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-lg font-semibold ") +
+                          (fresh && line.text.length <= 110 ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-lg font-semibold ") +
                           (line.emphasis === "bold"
                             ? "font-display leading-snug text-ffy-cream"
                             : "font-display leading-snug text-ffy-gold-pale")
                         }
                       >
-                        {fresh && <Dot />}
+                        {fresh && line.text.length <= 110 && <Dot />}
                         <span>{renderInline(line.text, true)}</span>
                       </p>
                     ) : (

@@ -897,6 +897,7 @@ export const thirtyOneTouchPoints: PracticeCollection = {
           ],
         },
         {"kind": "notice", "lines": [{"text": "This is one small piece of a Touch Map.", "emphasis": "bold"}, {"text": "In a Touch Map I take your whole body through green, orange and red."}]},
+        {"kind": "link", "text": "See the Touch Map, on your own or the two of you", "href": "https://feelfullyyou.com/touch-map"},
       ],
     },
     {
