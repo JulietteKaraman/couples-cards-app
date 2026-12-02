@@ -1617,19 +1617,35 @@ export const thirtyOneTouchPoints: PracticeCollection = {
       title: "Your Next Yes",
       eyebrow: "What comes next",
       kind: "closing",
-      image: "/rituals/31-days-closer.jpg",
-      imageAlt: "31 Days Closer open on a phone at day one, beside the printed deck",
+      // 2 Dec 2026, Juliette: "it sells so many things, and it looks so boring". One lead
+      // (Scrumptious Confessions, the destination), one deeper step (the Touch Map), one
+      // quiet link. 31 Days Closer and One Touch are off this page; restore from git history
+      // (before this change) if wanted.
+      image: "/31-touch-points/ja-cheek-kiss-laughing.jpg",
+      imageAlt: "Juliette hugging Alex from behind, kissing his cheek, both laughing",
       imageSide: "left",
       body: [
-        { kind: "quote", text: "Your Touch Map" },
+        { kind: "quote", text: "A month of touch, on purpose" },
         {
           kind: "p",
-          text: "You have mapped a few inches this month. The Touch Map takes you the rest of the way: your whole body, in your own Pleasure Language, with my voice guiding every touch.",
+          text: "You just spent thirty one days reaching for each other and meeting what happened. That is the hard part. Now the only job is not letting it slip.",
           emphasis: "bold",
         },
+        { kind: "quote", text: "Keep it going, every day" },
         {
           kind: "p",
-          text: "On your own, or the two of you. One gives, one receives, then you swap. It starts at three minutes and grows, and every touch date is new.",
+          text: "Scrumptious Confessions is where I keep going with you. Something from me every day: a confession, a card, a poem, my answers to the questions you send in anonymously, a meditation, and Touch Base on Sundays.",
+        },
+        {
+          kind: "bigLink",
+          text: "Scrumptious Confessions, 7 days free",
+          subtext: "Then \u00a3111 a month, and your price stays locked for as long as you are a member. For you, or the two of you together.",
+          href: "https://feelfullyyou.com/scrumptious-confessions",
+        },
+        { kind: "quote", text: "Or go deeper into your own body" },
+        {
+          kind: "p",
+          text: "You have mapped a few inches this month. The Touch Map takes you the rest of the way, in your own Pleasure Language, with my voice guiding every touch.",
         },
         {
           kind: "bigLink",
@@ -1637,57 +1653,9 @@ export const thirtyOneTouchPoints: PracticeCollection = {
           subtext: "On your own or together. One payment, yours for life.",
           href: "https://feelfullyyou.com/touch-map",
         },
-        { kind: "quote", text: "When you want the words back" },
-        {
-          kind: "p",
-          text: "This month brought touch back into the room. 31 Days Closer is the other half of it.",
-        },
-        {
-          kind: "p",
-          text: "Touch reaches what words cannot. It also has a limit, and most couples meet it: you can be close in the body and still not have said the thing.",
-        },
-        {
-          kind: "p",
-          text: "One prompt a day, for thirty one days. Fifteen minutes each.",
-          emphasis: "accent",
-        },
-        {
-          kind: "p",
-          text: "The single reason a practice like this dies is that on day two nobody knows which question to pick. One of you wants the easy one, the other wants the real one, and the fifteen minutes goes on choosing instead of talking. This takes the choosing away. You open it, today's prompt is there, and that is the only decision made for you.",
-        },
-        { kind: "quote", text: "The order is doing something" },
-        { kind: "p", text: "Seven days on what you notice, and what you have stopped noticing." },
-        { kind: "p", text: "Seven on what is actually going on in the other one." },
-        { kind: "p", text: "Seven on the part most couples have quietly taken off the list." },
-        { kind: "p", text: "Seven on what has been left unsaid, once you have had three weeks of practice at being heard." },
-        { kind: "p", text: "Three at the end, on what you are both saying yes to." },
-        {
-          kind: "bigLink",
-          text: "31 Days Closer, \u00a317",
-          subtext: "Thirty one prompts, one a day. It opens on any phone, no account and no password, and the first card is waiting when you open it.",
-          href: "https://buy.stripe.com/6oUcN47m3gty71H1Yx0co1U",
-        },
-        { kind: "quote", text: "If you want to go further than a month can take you" },
-        // The One Touch graphic moved OFF the hero and down here, where it
-        // belongs, 30 Sep 2026. Juliette: "the next reach prob also needs a
-        // photo on top". A product graphic was standing in for the day's own
-        // photograph, and it is landscape, so the half-width hero cropped it
-        // to a strip. The day now opens on her and Alex reaching across a
-        // field, and the graphic sits with the offer it belongs to.
-        { kind: "image", src: "/31-touch-points/one-touch.jpg", alt: "One Touch" },
-        {
-          kind: "p",
-          text: "This month was the two of you. There is one thing a partnered month cannot give you, which is a week with nobody to attend to. Seven days of your own hands on your own body, with no one to read and nothing to give back.",
-        },
-        {
-          kind: "bigLink",
-          text: "One Touch, \u00a397",
-          subtext: "Seven days, on your own. Your own hands, your own body, your own pace, finding out what you actually feel rather than what you have learned to say. One purchase, yours to keep.",
-          href: "https://buy.stripe.com/8x2dR8bCj4KQ2Lr8mV0co0O",
-        },
         {
           kind: "link",
-          text: "Or tell me where you are, and we will work out what you actually need",
+          text: "Not sure? Tell me where you are, and we will work out what you need",
           href: "https://feelfullyyou.com/apply",
         },
       ],
