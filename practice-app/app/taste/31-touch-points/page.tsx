@@ -19,7 +19,7 @@ import type { ContentBlock } from "@/lib/content/blocks";
 // The written parts deepen the recording, they never repeat it word for word.
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["italic", "normal"] });
-const BUY = "https://buy.stripe.com/7sYeVceOvgtydq5av30co2o";
+const BUY = "https://feelfullyyou.com/31-touch-points";
 // 2 Dec 2026, Juliette: catch them at the end of the strawberry with the Trace first, 31 days second.
 const TRACE = "https://feelfullyyou.com/the-trace";
 const STEER = "https://feelfullyyou.com/steer";
