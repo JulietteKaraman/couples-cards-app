@@ -213,8 +213,8 @@ export default function TasteThirtyOneTouchPoints() {
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.25)] via-[rgba(7,7,7,0.6)] to-[rgba(7,7,7,0.94)]" />
           <div className="relative flex min-h-[560px] flex-col justify-end p-7 text-left">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Then, to feel more of that</p>
-            <h2 className={`${serif.className} mt-3 text-[46px] font-medium leading-[1.02] text-[#f1ece2]`}>He leads.<br /><em className="text-[#DDC98E]">You receive.</em></h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">The strawberry was three minutes. The Trace is ten, and it&rsquo;s where the wanting wakes up. My voice tells him every step, so all you have to do is feel.</p>
+            <h2 className={`${serif.className} mt-3 text-[46px] font-medium leading-[1.02] text-[#f1ece2]`}>He leads.<br /><em className="text-[#DDC98E]">She receives.</em></h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">The strawberry was three minutes. The Trace is ten, and it&rsquo;s where the wanting wakes up. My voice tells him every step, so all she has to do is feel.</p>
             <ul className="mt-5 space-y-2.5 text-[15px] text-[#f1ece2]">
               {["Fully clothed. Ten minutes.", "My voice guides you both.", "Opens on your phone the minute you pay."].map((t) => (
                 <li key={t} className="flex items-center gap-3">

@@ -27,7 +27,7 @@ export const BITE = {
     {
       href: "https://feelfullyyou.com/the-trace",
       title: "The Trace",
-      line: "He leads. You receive. Ten minutes, clothes on, my voice guiding you both.",
+      line: "He leads. She receives. Ten minutes, clothes on, my voice guiding you both.",
       price: "£17",
       img: "/bites/the-trace/photos/juliette-alex-hand-on-jaw.jpg",
     },
