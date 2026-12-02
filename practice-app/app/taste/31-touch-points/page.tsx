@@ -195,7 +195,7 @@ export default function TasteThirtyOneTouchPoints() {
           <div className="relative flex min-h-[560px] flex-col justify-end p-7 text-left">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Want to feel more of that?</p>
             <h2 className={`${serif.className} mt-3 text-[46px] font-medium leading-[1.02] text-[#f1ece2]`}>He leads.<br /><em className="text-[#DDC98E]">You receive.</em></h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">The strawberry was a taste. The Trace is the full practice, in my voice, so he knows exactly what to do and you can finally let him.</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">The strawberry was three minutes. The Trace is ten, and it&rsquo;s where the wanting wakes up. My voice tells him every step, so all you have to do is feel.</p>
             <ul className="mt-5 space-y-2.5 text-[15px] text-[#f1ece2]">
               {["Fully clothed. Ten minutes.", "My voice guides you both.", "Opens on your phone the minute you pay."].map((t) => (
                 <li key={t} className="flex items-center gap-3">
