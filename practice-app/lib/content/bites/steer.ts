@@ -14,9 +14,9 @@ export const BITE = {
   meta: "2 minutes · my voice · nine words",
   hero: {
     type: "photo",
-    src: "/31-touch-points/ja-hands-on-shoulders-scarf.jpg",
-    alt: "Alex behind Juliette, his hands on her shoulders, her eyes closed and her hands moving as she steers",
-    pos: "50% 30%",
+    src: "/touch-map/taster-neck-kiss-poster.jpg",
+    alt: "Alex kissing Juliette's neck, his beard against her skin, her eyes closed and smiling",
+    pos: "50% 38%",
     ratio: "4 / 5",
   },
   me: "/bites/the-trace/hub/me.jpg",
