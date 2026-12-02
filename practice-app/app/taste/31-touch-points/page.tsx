@@ -22,7 +22,7 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], s
 const BUY = "https://buy.stripe.com/7sYeVceOvgtydq5av30co2o";
 // 2 Dec 2026, Juliette: catch them at the end of the strawberry with the Trace first, 31 days second.
 const TRACE = "https://feelfullyyou.com/the-trace";
-const STEER = "https://buy.stripe.com/5kQfZg6hZdhmfyd8mV0co2H";
+const STEER = "https://feelfullyyou.com/steer";
 
 const before: ContentBlock[] = [
   {
