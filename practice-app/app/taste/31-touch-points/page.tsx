@@ -98,16 +98,19 @@ export default function TasteThirtyOneTouchPoints() {
         <p className={`${serif.className} mt-5 text-[22px] font-medium leading-snug text-[#f1ece2]`}>
           This is what happened when ITV came to film a <em className="text-[#DDC98E]">celebrity couple</em> at my house.
         </p>
+        <p className="mt-2 text-[15px] leading-relaxed text-[#cfc8bb]">
+          Watch how he feeds her first. Then watch what I change.
+        </p>
 
         <div className="relative mt-4 flex justify-center">
           {/* 28 Oct: 15 seconds of the ITV moment, with sound, tap to play (Juliette's call) */}
           <video
-            src="/31-touch-points/taster-itv-feeding.mp4"
+            src="/31-touch-points/taster-itv-full.mp4"
             poster="/31-touch-points/taster-itv-feeding-poster.jpg"
             controls
             playsInline
             preload="metadata"
-            aria-label="Juliette feeding Ferne McCann a raspberry on ITV"
+            aria-label="A couple on ITV, first he feeds her a raspberry, then Juliette takes her through it"
             className="block h-auto w-full max-w-full rounded-3xl border-[1.5px] border-[rgba(221,201,142,0.45)] bg-black"
           />
         </div>
