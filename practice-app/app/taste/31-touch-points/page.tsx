@@ -17,6 +17,8 @@ import type { ContentBlock } from "@/lib/content/blocks";
 // The written parts deepen the recording, they never repeat it word for word.
 
 const BUY = "https://buy.stripe.com/7sYeVceOvgtydq5av30co2o";
+// 2 Dec 2026, Juliette: catch them at the end of the strawberry with the Trace first, 31 days second.
+const TRACE = "https://feelfullyyou.com/the-trace";
 
 const before: ContentBlock[] = [
   {
@@ -184,7 +186,21 @@ export default function TasteThirtyOneTouchPoints() {
         </div>
 
         <div className="mt-12 rounded-3xl border-2 border-[#DDC98E] bg-[rgba(13,53,53,0.6)] p-6 text-center">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#DDC98E]">That was one</p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#DDC98E]">Want to feel more of that?</p>
+          <h2 className="mt-2 font-display text-[28px] font-light leading-tight">He leads. You receive. Ten minutes, clothes on.</h2>
+          <p className="mt-4 text-[15px] text-[#cfc8bb]">The strawberry was a taste. The Trace is the full practice, in my voice, so he knows exactly what to do and you can finally let him.</p>
+          <a
+            href={TRACE}
+            onClick={() => count("taster_trace_click", 0)}
+            className="mt-6 inline-flex min-h-[52px] items-center rounded-full bg-[#DDC98E] px-7 text-[16px] font-medium text-[#070707] transition hover:bg-[#EEDE80]"
+          >
+            Try The Trace · £17
+          </a>
+          <p className="mt-3 text-[13px] text-[#8f877a]">It opens on your phone the minute you pay.</p>
+        </div>
+
+        <div className="mt-6 rounded-3xl border border-[rgba(221,201,142,0.35)] bg-[rgba(13,53,53,0.35)] p-6 text-center">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#DDC98E]">Or all 31 days</p>
           <h2 className="mt-2 font-display text-[28px] font-light leading-tight">31 more, all different, waiting in this app.</h2>
           <ul className="mx-auto mt-5 max-w-xs space-y-2 text-left text-[15px] text-[#cfc8bb]">
             <li>🔒 The Kitchen Spin</li>
