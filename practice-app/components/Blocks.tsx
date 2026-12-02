@@ -1,11 +1,17 @@
 import Image from "next/image";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { Cormorant_Garamond } from "next/font/google";
 import { ContentBlock } from "@/lib/content/blocks";
 import PracticeTimer from "@/components/PracticeTimer";
 import VoicePlayer from "@/components/VoicePlayer";
 import { FlipCards, TapCheck, CopyLines, Choice, PickOne, Journal, SortGame, Draft, NextCard, DatePick, TranslateCards, PromptCard, StepDone, CardDeck } from "@/components/Interactive";
 import { LOCAL_AUDIO, localAudioSrc, LOCAL_VIDEO, localVideoSrc, localVideoPoster } from "@/lib/content/local-audio";
+
+// 2 Dec 2026, Juliette: "do that for the 31 touch points app" (the look of the free strawberry page).
+// Used only when <Blocks fresh> is passed, so no other product changes.
+const freshSerif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["italic", "normal"] });
+const Dot = () => <span className="mt-[0.55em] h-3 w-3 shrink-0 rounded-full bg-[#DDC98E]" aria-hidden="true" />;
 
 function driveIdFromUrl(url: string): string | null {
   const m = url.match(/\/file\/d\/([^/]+)/);
@@ -81,7 +87,7 @@ function TermLine({
   );
 }
 
-export function Blocks({ blocks, dark = false }: { blocks: ContentBlock[]; dark?: boolean }) {
+export function Blocks({ blocks, dark = false, fresh = false }: { blocks: ContentBlock[]; dark?: boolean; fresh?: boolean }) {
   return (
     <div
       className={`mt-6 flex flex-col gap-5 text-[1.05rem] leading-relaxed ${
@@ -91,6 +97,17 @@ export function Blocks({ blocks, dark = false }: { blocks: ContentBlock[]; dark?
       {blocks.map((b, i) => {
         switch (b.kind) {
           case "p":
+            if (fresh && (b.emphasis === "bold" || b.emphasis === "accent")) {
+              return (
+                <p
+                  key={i}
+                  className={`flex items-start gap-3 font-display text-[1.2rem] font-bold leading-snug ${b.emphasis === "accent" ? "text-ffy-gold-pale" : "text-ffy-cream"}`}
+                >
+                  <Dot />
+                  <span>{renderInline(b.text, dark)}</span>
+                </p>
+              );
+            }
             return (
               <p
                 key={i}
@@ -119,6 +136,16 @@ export function Blocks({ blocks, dark = false }: { blocks: ContentBlock[]; dark?
             );
 
           case "quote":
+            if (fresh) {
+              return (
+                <p
+                  key={i}
+                  className={`${freshSerif.className} mt-6 border-t border-[rgba(221,201,142,0.25)] pt-6 text-[34px] font-medium leading-[1.08] text-ffy-gold-pale`}
+                >
+                  {renderInline(b.text, dark)}
+                </p>
+              );
+            }
             return (
               <p
                 key={i}
@@ -178,22 +205,24 @@ export function Blocks({ blocks, dark = false }: { blocks: ContentBlock[]; dark?
             return (
               <div
                 key={i}
-                className={`flex flex-col gap-2 border-l-2 pl-4 ${dark ? "border-ffy-gold-pale" : "border-ffy-gold"}`}
+                className={fresh ? "flex flex-col gap-3 rounded-2xl border border-[rgba(221,201,142,0.3)] bg-[rgba(13,53,53,0.4)] px-5 py-5" : `flex flex-col gap-2 border-l-2 pl-4 ${dark ? "border-ffy-gold-pale" : "border-ffy-gold"}`}
               >
                 {b.lines.map((line, li) =>
                   line.emphasis === "bold" ? (
                     <p
                       key={li}
-                      className={`font-display text-base font-semibold not-italic ${dark ? "text-ffy-cream" : "text-ffy-black"}`}
+                      className={`${fresh ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-base font-semibold "}font-display not-italic ${dark ? "text-ffy-cream" : "text-ffy-black"}`}
                     >
-                      {renderInline(line.text, dark)}
+                      {fresh && <Dot />}
+                      <span>{renderInline(line.text, dark)}</span>
                     </p>
                   ) : line.emphasis === "accent" ? (
                     <p
                       key={li}
-                      className={`font-display text-base font-semibold not-italic ${dark ? "text-ffy-gold-pale" : "text-ffy-gold-deep"}`}
+                      className={`${fresh ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-base font-semibold "}font-display not-italic ${dark ? "text-ffy-gold-pale" : "text-ffy-gold-deep"}`}
                     >
-                      {renderInline(line.text, dark)}
+                      {fresh && <Dot />}
+                      <span>{renderInline(line.text, dark)}</span>
                     </p>
                   ) : (
                     <TermLine
@@ -219,7 +248,7 @@ export function Blocks({ blocks, dark = false }: { blocks: ContentBlock[]; dark?
             return (
               <div
                 key={i}
-                className={`rounded-xl px-5 py-5 ${dark ? "bg-ffy-gold/[0.08] border border-ffy-gold/50" : "bg-ffy-teal"} text-ffy-cream`}
+                className={`${fresh ? "rounded-2xl border border-[rgba(221,201,142,0.35)] bg-[#0d3535] px-5 py-6" : `rounded-xl px-5 py-5 ${dark ? "bg-ffy-gold/[0.08] border border-ffy-gold/50" : "bg-ffy-teal"}`} text-ffy-cream`}
               >
                 <p className="font-display text-xs font-semibold uppercase tracking-wide text-ffy-gold-pale">
                   Why it works
@@ -230,12 +259,14 @@ export function Blocks({ blocks, dark = false }: { blocks: ContentBlock[]; dark?
                       <p
                         key={li}
                         className={
-                          line.emphasis === "bold"
-                            ? "font-display text-lg font-semibold leading-snug text-ffy-cream"
-                            : "font-display text-lg font-semibold leading-snug text-ffy-gold-pale"
+                          (fresh ? "flex items-start gap-3 text-[1.15rem] font-bold " : "text-lg font-semibold ") +
+                          (line.emphasis === "bold"
+                            ? "font-display leading-snug text-ffy-cream"
+                            : "font-display leading-snug text-ffy-gold-pale")
                         }
                       >
-                        {renderInline(line.text, true)}
+                        {fresh && <Dot />}
+                        <span>{renderInline(line.text, true)}</span>
                       </p>
                     ) : (
                       <TermLine key={li} text={line.text} dark={true} bodyClassName="text-[0.98rem] leading-relaxed text-ffy-cream/90" />

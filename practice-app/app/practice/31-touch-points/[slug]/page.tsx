@@ -235,7 +235,7 @@ function TouchPointEntryContent() {
         )}
         <h1 className="mt-2 font-display text-3xl font-light leading-tight sm:text-4xl">{entry.title}</h1>
 
-        <Blocks blocks={entry.body} dark />
+        <Blocks blocks={entry.body} dark fresh />
 
         {isDay && (
           <>
