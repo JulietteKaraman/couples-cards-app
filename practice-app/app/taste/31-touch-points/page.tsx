@@ -108,10 +108,13 @@ export default function TasteThirtyOneTouchPoints() {
           />
         </div>
 
-        <p className="mt-7 text-[11px] uppercase tracking-[0.18em] text-[#DDC98E]">Your example day · free · about three minutes · for two</p>
-        <h1 className="mt-2 font-display text-3xl font-light leading-tight sm:text-4xl">The Fruit</h1>
+        <p className="mt-7 text-[11px] uppercase tracking-[0.18em] text-[#DDC98E]">Free · about three minutes · for two</p>
+        <h1 className="mt-2 font-display text-3xl font-light leading-tight sm:text-4xl">A free taste of 31 Touch Points</h1>
         <p className="mt-3 text-[17px] leading-relaxed text-[#cfc8bb]">
-          One of you leads. One of you receives. I&rsquo;ll talk you both through it.
+          31 Touch Points is a month of small touch dates for two, on your phone. This is the first one, free. It&rsquo;s called The Fruit.
+        </p>
+        <p className="mt-3 text-[17px] font-medium leading-relaxed text-[#f1ece2]">
+          He leads. She receives. I&rsquo;ll talk you both through it.
         </p>
 
         {/* 26 Nov 2026 (Juliette): free things ask for a first name and email first, so people land on the list. */}
