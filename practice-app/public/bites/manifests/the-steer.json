@@ -1,0 +1,22 @@
+{
+  "name": "The Steer · Feel Fully You",
+  "short_name": "The Steer",
+  "description": "The Steer",
+  "start_url": "/practice/the-steer",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

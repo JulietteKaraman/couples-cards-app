@@ -31,7 +31,7 @@ type Block =
   | { type: "appDemo" }
   | { type: "appTour"; screens: (PhotoB & { caption: string })[] };
 type Step = { id: string; name: string; photo?: PhotoB; blocks: Block[] };
-export type Bite = { slug: string; short: string; title: string; line: string; meta: string; hero: PhotoB; me: string; checkinStep: string; doneLine: string; doorImg: string; steps: Step[] };
+export type Bite = { slug: string; short: string; title: string; line: string; meta: string; hero: PhotoB; me: string; checkinStep: string; doneLine: string; doorImg: string; doors?: { href: string; title: string; line: string; price: string; img: string }[]; steps: Step[] };
 type Sitting = { at: string; feel?: string };
 
 const EYEBROW = "text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]";
@@ -537,14 +537,16 @@ export default function BitePage({ bite }: { bite: Bite }) {
             {i === STEPS.length - 1 && (
               <>
                 <p className="kicker" style={{ marginTop: 36 }}>Keep going</p>
-                <a href="https://feelfullyyou.com/31-touch-points" className="flex items-center gap-4 overflow-hidden rounded-3xl border-[1.5px] border-[rgba(221,201,142,0.45)] bg-[rgba(13,53,53,0.35)] p-3">
-                  <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl"><Image src={bite.doorImg} alt="" fill sizes="80px" className="object-cover" /></span>
-                  <span className="flex-1">
-                    <span className="block font-display text-[20px] font-light leading-tight">31 Touch Points</span>
-                    <span className="mt-1 block text-[14px] text-[#cfc8bb]">31 days back to each other, through touch, fun and play. One small practice a day, in the app.</span>
-                    <span className="mt-1 block text-[15px] text-[#DDC98E]">£27 →</span>
-                  </span>
-                </a>
+                {(bite.doors ?? [{ href: "https://feelfullyyou.com/31-touch-points", title: "31 Touch Points", line: "31 days back to each other, through touch, fun and play. One small practice a day, in the app.", price: "£27", img: bite.doorImg }]).map((d) => (
+                  <a key={d.href} href={d.href} className="mb-3 flex items-center gap-4 overflow-hidden rounded-3xl border-[1.5px] border-[rgba(221,201,142,0.45)] bg-[rgba(13,53,53,0.35)] p-3">
+                    <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl"><Image src={d.img} alt="" fill sizes="80px" className="object-cover" /></span>
+                    <span className="flex-1">
+                      <span className="block font-display text-[20px] font-light leading-tight">{d.title}</span>
+                      <span className="mt-1 block text-[14px] text-[#cfc8bb]">{d.line}</span>
+                      <span className="mt-1 block text-[15px] text-[#DDC98E]">{d.price} →</span>
+                    </span>
+                  </a>
+                ))}
               </>
             )}
           </section>
