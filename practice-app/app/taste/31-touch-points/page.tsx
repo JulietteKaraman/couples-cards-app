@@ -22,6 +22,7 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], s
 const BUY = "https://buy.stripe.com/7sYeVceOvgtydq5av30co2o";
 // 2 Dec 2026, Juliette: catch them at the end of the strawberry with the Trace first, 31 days second.
 const TRACE = "https://feelfullyyou.com/the-trace";
+const STEER = "https://buy.stripe.com/5kQfZg6hZdhmfyd8mV0co2H";
 
 const before: ContentBlock[] = [
   {
@@ -189,11 +190,29 @@ export default function TasteThirtyOneTouchPoints() {
         </div>
 
         {/* 2 Dec 2026, Juliette: "it should look more like Confessions... really beautiful". Photo cards, serif headline, gold ticks. */}
+        {/* 2 Dec 2026, Juliette: "Yes, Steer first". The Facebook beard reel is about telling him what to do, so the first door matches it. */}
         <div className="relative mt-12 overflow-hidden rounded-3xl border border-[rgba(221,201,142,0.55)]">
+          <Image src="/touch-map/taster-neck-kiss-poster.jpg" alt="Alex kissing Juliette's neck, his beard against her skin" fill sizes="(max-width: 640px) 100vw, 640px" className="object-cover" style={{ objectPosition: "50% 38%" }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.2)] via-[rgba(7,7,7,0.62)] to-[rgba(7,7,7,0.94)]" />
+          <div className="relative flex min-h-[520px] flex-col justify-end p-7 text-left">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Next, tell him what you like</p>
+            <h2 className={`${serif.className} mt-3 text-[44px] font-medium leading-[1.02] text-[#f1ece2]`}>Say it in <em className="text-[#DDC98E]">tiny words.</em></h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">Further down. A tiny bit forward. Slower. Most of us were never taught to say it, so we lie there and hope. The Steer is two minutes, my voice, and the words.</p>
+            <a
+              href={STEER}
+              onClick={() => count("taster_steer_click", 0)}
+              className="mt-7 inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-7 text-[17px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]"
+            >
+              Get The Steer · £7
+            </a>
+          </div>
+        </div>
+
+        <div className="relative mt-6 overflow-hidden rounded-3xl border border-[rgba(221,201,142,0.55)]">
           <Image src="/31-touch-points/hand-along-jaw.jpg" alt="Alex's hand tracing Juliette's jaw, her eyes closed" fill sizes="(max-width: 640px) 100vw, 640px" className="origin-center scale-[1.08] object-cover" style={{ objectPosition: "50% 58%" }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.25)] via-[rgba(7,7,7,0.6)] to-[rgba(7,7,7,0.94)]" />
           <div className="relative flex min-h-[560px] flex-col justify-end p-7 text-left">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Want to feel more of that?</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Then, to feel more of that</p>
             <h2 className={`${serif.className} mt-3 text-[46px] font-medium leading-[1.02] text-[#f1ece2]`}>He leads.<br /><em className="text-[#DDC98E]">You receive.</em></h2>
             <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">The strawberry was three minutes. The Trace is ten, and it&rsquo;s where the wanting wakes up. My voice tells him every step, so all you have to do is feel.</p>
             <ul className="mt-5 space-y-2.5 text-[15px] text-[#f1ece2]">
