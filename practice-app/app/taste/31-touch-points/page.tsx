@@ -38,7 +38,7 @@ const before: ContentBlock[] = [
   },
 ];
 
-const after: ContentBlock[] = [
+const afterA: ContentBlock[] = [
   {
     kind: "pickOne",
     key: "taste-fruit-role",
@@ -46,14 +46,9 @@ const after: ContentBlock[] = [
     items: ["I gave", "I received"],
     chosenLabel: "Next time, swap.",
   },
-  {
-    kind: "why",
-    lines: [
-      { text: "Why only one way", emphasis: "bold" },
-      { text: "When you both give at the same time, nobody gets to receive. Most couples do exactly that, every day, without noticing." },
-      { text: "One of you leads. One of you lets it happen. It sounds simple, and for a lot of people it's the first time in years." },
-    ],
-  },
+];
+
+const afterB: ContentBlock[] = [
   {
     kind: "notice",
     lines: [
@@ -132,7 +127,25 @@ export default function TasteThirtyOneTouchPoints() {
           <VoicePlayer src="/31-touch-points/audio/taster-fruit.m4a" label="Listen: 3 minutes" dark />
         </div>
 
-        <Blocks blocks={after} dark />
+        <Blocks blocks={afterA} dark />
+
+        {/* 2 Dec 2026, Juliette: "less dense", yellow line, two bold lines with dots. */}
+        <div className="mt-6 rounded-2xl border border-[rgba(221,201,142,0.35)] bg-[#0d3535] px-5 py-6 text-left">
+          <p className="font-display text-sm font-semibold uppercase tracking-wide text-[#DDC98E]">Why only one way</p>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#e6dfd1]">When you both give at the same time, nobody gets to receive.</p>
+          <p className="mt-4 text-[18px] font-semibold leading-snug text-[#DDC98E]">Most couples do exactly that every day without noticing.</p>
+          <ul className="mt-5 space-y-3 text-[19px] font-bold text-[#f1ece2]">
+            {["He leads.", "She lets it happen."].map((t) => (
+              <li key={t} className="flex items-center gap-3">
+                <span className="h-3 w-3 shrink-0 rounded-full bg-[#DDC98E]" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[15px] leading-relaxed text-[#cfc8bb]">It sounds simple, and for a lot of couples it&rsquo;s the first time in years.</p>
+        </div>
+
+        <Blocks blocks={afterB} dark />
 
         <p className="mt-10 text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">What did you feel? A line each.</p>
         <div className="mt-3 space-y-3">
