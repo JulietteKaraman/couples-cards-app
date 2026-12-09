@@ -51,9 +51,9 @@ function suggest(a: Answer, member: boolean): Suggestion {
   }
   if (a.feel === "curious") {
     return {
-      title: "Where did the touch go?",
-      line: "Sixteen quick taps. Your body answers.",
-      where: "2 minutes · free quiz",
+      title: "The Touch Reset Quiz",
+      line: "Where did the touch go? Sixteen quick taps. Your body answers.",
+      where: "2 minutes · free",
       href: "https://feelfullyyou.com/touch-reset-quiz",
       external: true,
     };
