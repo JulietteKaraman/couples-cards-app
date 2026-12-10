@@ -50,6 +50,8 @@ const FREEBIES: Record<string, { tagId: number; sequenceId: number; viaAutomatio
   // The Fruit, the free 31 Touch Points taster (26 Nov 2026, Juliette: free things should put people on the list).
   // Same tag and sequence the ManyChat TOUCH DM uses, so both doors land in one place.
   "the-fruit": { tagId: 26235735, sequenceId: 2949146, viaAutomation: true },
+  // Reclaim You summit gift page (10 Dec 2026): tag only, no sequence yet.
+  "reclaim-you": { tagId: 27196945, sequenceId: 0, viaAutomation: true },
 };
 
 export async function POST(req: Request) {
