@@ -114,6 +114,10 @@ export async function GET(req: Request) {
       } catch (e) { console.error("confessions checkout promo lookup:", (e as Error).message); }
     }
     const codeTag = lhl ? "LETHERLAND" : coll ? "COLLECTIVE" : coupon ? "FIRST50" : promo ? code : null;
+    // 10 Dec 2026 (Juliette, yes: "month free"): SCRUMPTIOUS55, her summit gift (Reclaim You speaker series),
+    // = the first MONTH free instead of 7 days, then £55 a month for life (the code's own £56-off-forever coupon).
+    const monthFree = !!promo && code === "SCRUMPTIOUS55";
+    const sessionTrialEnd = monthFree ? now + 30 * 24 * 60 * 60 + 60 * 60 : trialEnd;
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? { customer_email: email } : {}),
@@ -122,11 +126,13 @@ export async function GET(req: Request) {
       payment_method_collection: "always",
       // The site's webhook sends the welcome email by payment link; this names the one it stands for.
       metadata: { payment_link: PAYMENT_LINK, ...(codeTag ? { code: codeTag } : {}) },
-      subscription_data: { trial_end: trialEnd, metadata: { payment_link: PAYMENT_LINK, ...(codeTag ? { code: codeTag } : {}) } },
+      subscription_data: { trial_end: sessionTrialEnd, metadata: { payment_link: PAYMENT_LINK, ...(codeTag ? { code: codeTag } : {}) } },
       // Stripe counts free days from today ("10 days free"); this says plainly when the week starts.
       custom_text: {
         submit: {
-          message: coll
+          message: monthFree
+            ? "Nothing is charged today. Your first month is free, starting now. Then it's £55 a month instead of £111, for as long as you stay. Stop before your first month is up and you pay nothing."
+            : coll
             ? "Nothing is charged today. Your 7 free days start now. Then it's £55 a month instead of £111, for as long as you stay, because you're one of my Scrumptious Collective women. Stop before day 8 and you pay nothing."
             : lhl
             ? "Nothing is charged today. Your 7 free days start now. Then it's £55 a month instead of £111, for as long as you stay. Stop before day 8 and you pay nothing."
