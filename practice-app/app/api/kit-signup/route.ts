@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { giftFor } from "@/lib/content/gifts";
 
 // Puts every app signup into Kit.
 //
@@ -101,7 +102,10 @@ export async function POST(req: Request) {
       console.error("kit-signup: subscriber create failed", emailAddress, createRes.status);
     }
 
-    const free = typeof freebie === "string" ? FREEBIES[freebie] : undefined;
+    // 10 Dec 2026: the shared gift page sends "gift-<slug>"; its Kit tag comes from lib/content/gifts.ts.
+    const free = typeof freebie === "string"
+      ? FREEBIES[freebie] ?? (freebie.startsWith("gift-") ? { tagId: giftFor(freebie.slice(5)).tagId, sequenceId: 0, viaAutomation: true } : undefined)
+      : undefined;
 
     const tagRes = await fetch(`${KIT_BASE}/tags/${free ? free.tagId : APP_SIGNUP_TAG_ID}/subscribers`, {
       method: "POST",

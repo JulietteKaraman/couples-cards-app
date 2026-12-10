@@ -100,6 +100,8 @@ export async function GET(req: Request) {
     // 21 Nov 2026: the "Build your first week" flow already has their email, so Stripe fills it in.
     const email = (new URL(req.url).searchParams.get("email") || "").trim();
     const code = (new URL(req.url).searchParams.get("code") || "").trim().toUpperCase();
+    // 10 Dec 2026: the shared gift page adds ?from=<slug> (reclaim-you, confidence-global, friends...) so Stripe shows where she came from.
+    const source = (new URL(req.url).searchParams.get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
     const lhl = code === "LETHERLAND" && now < LHL_ENDS ? await lhlCoupon(stripe, priceCache).catch((e) => { console.error("confessions checkout LETHERLAND coupon:", (e as Error).message); return null; }) : null;
     const coll = code === "COLLECTIVE" ? await collectiveCoupon(stripe, priceCache).catch((e) => { console.error("confessions checkout COLLECTIVE coupon:", (e as Error).message); return null; }) : null;
     const coupon = lhl ?? coll ?? (code === "FIRST50" ? await first50Coupon(stripe, priceCache).catch(() => null) : null);
@@ -125,8 +127,8 @@ export async function GET(req: Request) {
       ...(coupon ? { discounts: [{ coupon }] } : promo ? { discounts: [{ promotion_code: promo }] } : { allow_promotion_codes: true }),
       payment_method_collection: "always",
       // The site's webhook sends the welcome email by payment link; this names the one it stands for.
-      metadata: { payment_link: PAYMENT_LINK, ...(codeTag ? { code: codeTag } : {}) },
-      subscription_data: { trial_end: sessionTrialEnd, metadata: { payment_link: PAYMENT_LINK, ...(codeTag ? { code: codeTag } : {}) } },
+      metadata: { payment_link: PAYMENT_LINK, ...(codeTag ? { code: codeTag } : {}), ...(source ? { source } : {}) },
+      subscription_data: { trial_end: sessionTrialEnd, metadata: { payment_link: PAYMENT_LINK, ...(codeTag ? { code: codeTag } : {}), ...(source ? { source } : {}) } },
       // Stripe counts free days from today ("10 days free"); this says plainly when the week starts.
       custom_text: {
         submit: {
