@@ -995,7 +995,8 @@ async function loadWall(): Promise<WallData | null> {
   // Her video answers (10 Dec 2026): on her Vimeo, private to the app. answer-video.json maps the question id to
   // "<vimeo id>" or "<vimeo id>/<privacy hash>". A video answer shows the video in place of the voice player.
   const vids: Record<string, string> = await fetch("/scrumptious-confessions/answer-video.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const add = (a: WallA): WallA => ({ ...a, ...(voice[a.question_id] ? { audio: voice[a.question_id] } : {}), ...(vids[a.question_id] ? { video: vids[a.question_id] } : {}) });
+  // A video already in the app's own store (a play link from the wall) wins over the Vimeo list.
+  const add = (a: WallA): WallA => ({ ...a, ...(voice[a.question_id] ? { audio: voice[a.question_id] } : {}), ...(!a.video && vids[a.question_id] ? { video: vids[a.question_id] } : {}) });
   return { ...w, thisWeek: w.thisWeek.map(add), answers: w.answers.map(add) };
 }
 const normQ = (x: string) => x.toLowerCase().replace(/['\u2018\u2019`]/g, "").replace(/[^a-z0-9\s]/g, " ");
@@ -1163,6 +1164,14 @@ function YourTurn() {
 
 /* A video answer from Juliette's Vimeo (10 Dec 2026), portrait, plays inside the app. */
 function AnswerVideo({ v }: { v: string }) {
+  // Two kinds: a play link from the app's own store (starts with https), or a Vimeo id.
+  if (v.startsWith("https://")) {
+    return (
+      <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl border border-[#DDC98E]/30 bg-black" style={{ aspectRatio: "9 / 16" }}>
+        <video src={v} controls playsInline preload="metadata" className="h-full w-full object-cover" title="My answer" />
+      </div>
+    );
+  }
   const [id, h] = v.split("/");
   return (
     <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl border border-[#DDC98E]/30 bg-black" style={{ aspectRatio: "9 / 16" }}>

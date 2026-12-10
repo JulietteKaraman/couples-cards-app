@@ -36,7 +36,11 @@ export async function POST(req: Request) {
   if (b.action !== "upload-url") return NextResponse.json({ error: "Unknown action" }, { status: 400 });
   const slug = String(b.slug || "");
   let path: string;
-  if (b.kind === "poem") {
+  if (b.kind === "answer") {
+    // A video answer to a member's question (10 Dec 2026): answers/<question id>.mp4, private, played on the wall.
+    if (!/^[0-9a-f-]{36}$/.test(slug)) return NextResponse.json({ error: "Not a question id" }, { status: 400 });
+    path = `answers/${slug}.mp4`;
+  } else if (b.kind === "poem") {
     const p = POEM_VIDEOS.find((x) => x.id === slug);
     if (!p) return NextResponse.json({ error: "Not one of the poem videos" }, { status: 400 });
     path = p.path;

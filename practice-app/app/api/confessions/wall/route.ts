@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { canSee, userFromRequest } from "@/lib/drops-server";
+import { DROPS_BUCKET, canSee, userFromRequest } from "@/lib/drops-server";
 import { memberWall } from "@/lib/confessions-wall";
 
 // GET  the questions wall for members: open questions (no names), this week's answers, every answer.
@@ -18,7 +18,19 @@ export async function GET(req: Request) {
   const m = await member(req);
   if (m.err) return m.err;
   try {
-    return NextResponse.json(await memberWall());
+    const w = await memberWall();
+    // Her video answers in the app's own private store (10 Dec 2026, Juliette: "is there not an easier way" than Vimeo):
+    // drops/answers/<question id>.mp4. Each one present gets a play link that lasts 6 hours, members only.
+    const { data: files } = await supabaseAdmin.storage.from(DROPS_BUCKET).list("answers", { limit: 1000 });
+    const have = new Set((files || []).map((f) => f.name.replace(/\.mp4$/, "")));
+    const links: Record<string, string> = {};
+    const ids = new Set([...w.thisWeek, ...w.answers].map((a) => a.question_id).filter((id) => have.has(id)));
+    await Promise.all([...ids].map(async (id) => {
+      const { data } = await supabaseAdmin.storage.from(DROPS_BUCKET).createSignedUrl(`answers/${id}.mp4`, 60 * 60 * 6);
+      if (data?.signedUrl) links[id] = data.signedUrl;
+    }));
+    const add = <T extends { question_id: string }>(a: T) => (links[a.question_id] ? { ...a, video: links[a.question_id] } : a);
+    return NextResponse.json({ ...w, thisWeek: w.thisWeek.map(add), answers: w.answers.map(add) });
   } catch {
     return NextResponse.json({ error: "Could not load" }, { status: 500 });
   }
