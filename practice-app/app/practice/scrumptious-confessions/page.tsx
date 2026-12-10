@@ -688,7 +688,7 @@ function Library({ onStart }: { onStart: () => void }) {
    questions that I have answered that the members get answers to after they pay").
    Seeded from her published answer pages; grows with members' own questions.
    Free-fortnight people see the questions, and the answers open once they stay. */
-type Answer = { slug: string; q: string; audio?: string; shelves?: string[]; locked?: boolean; blocks: { t: "h" | "p" | "li"; x: string }[] };
+type Answer = { slug: string; q: string; audio?: string; video?: string; shelves?: string[]; locked?: boolean; blocks: { t: "h" | "p" | "li"; x: string }[] };
 type Shelf = "answers" | "essays" | "podcast" | "meditations";
 const SHELVES: { id: Shelf; label: string; title: string; unit: string }[] = [
   { id: "answers", label: "Answers", title: "Every question I\u2019ve answered", unit: "questions" },
@@ -852,7 +852,7 @@ function Answers({ paid, trial, start, shelves, startTopic, men, women }: { paid
   useEffect(() => {
     if (data[shelf]) return;
     // Her Thursday answers to members' questions join the library for good, newest first (20 Nov 2026).
-    const fromMembers = (): Promise<Answer[]> => loadWall().then((w) => (w?.answers || []).map((a) => ({ slug: `m-${a.id}`, q: a.question, audio: a.audio, blocks: a.answer.split(/\n+/).filter(Boolean).map((x) => ({ t: "p" as const, x })) }))).catch(() => []);
+    const fromMembers = (): Promise<Answer[]> => loadWall().then((w) => (w?.answers || []).map((a) => ({ slug: `m-${a.id}`, q: a.question, audio: a.audio, video: a.video, blocks: a.answer.split(/\n+/).filter(Boolean).map((x) => ({ t: "p" as const, x })) }))).catch(() => []);
     const get = shelf === "meditations" ? loadMeditations()
       // Juliette's answer cards (20 Nov 2026): her own essay lines, sorted by topic, alongside the written answers.
       : shelf === "answers" ? Promise.all([fromMembers(), fetch(`/scrumptious-confessions/cards.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []), fetch(`/scrumptious-confessions/answers.json`).then((r) => r.json())]).then(([m, k, j]) => [...m, ...k, ...j])
@@ -909,7 +909,7 @@ function Answers({ paid, trial, start, shelves, startTopic, men, women }: { paid
             </button>
             {(paid || (trial && shelf === "meditations")) && !a.locked && open === a.slug && (
               <div className="space-y-3 px-4 pb-5 text-[15px] leading-relaxed text-[#cfc8bb]">
-                {a.audio && <SpeedPlayer src={a.audio} label="Hear my answer" />}
+                {a.video ? <AnswerVideo v={a.video} /> : a.audio && <SpeedPlayer src={a.audio} label="Hear my answer" />}
                 {a.blocks.map((b, i) => b.t === "h"
                   ? <p key={i} className="pt-2 font-display text-[19px] text-[#f1ece2]">{b.x}</p>
                   : <p key={i} className={b.t === "li" ? "pl-4" : ""}>{b.t === "li" && <span className="-ml-4 mr-2 text-[#DDC98E]">&bull;</span>}{b.x}</p>)}
@@ -976,7 +976,7 @@ function SendToMe({ item, notice, button, onType, once, onSent, light }: { item:
 const weekOf = (d: string) => { const x = new Date(d + "T12:00:00"); const back = (x.getDay() + 6) % 7; x.setDate(x.getDate() - back); return x.toISOString().slice(0, 10); };
 
 type WallQ = { id: string; body: string; metoo: number; created_at: string };
-type WallA = { id: string; question_id: string; question: string; answer: string; created_at: string; audio?: string };
+type WallA = { id: string; question_id: string; question: string; answer: string; created_at: string; audio?: string; video?: string };
 type WallData = { questions: WallQ[]; thisWeek: WallA[]; answers: WallA[]; confessed?: { id: string; body: string; created_at: string }[] };
 // The questions this phone asked (ids only, never words), so it can show "I answered you" (20 Nov 2026).
 const MINE_KEY = "ffy.confessions.mine.v1";
@@ -992,7 +992,10 @@ async function loadWall(): Promise<WallData | null> {
   // Her voice answers (26 Nov 2026): recorded on her phone, published as files with a small list of which
   // question each one answers. An answer with a recording plays it above the words.
   const voice: Record<string, string> = await fetch("/scrumptious-confessions/answer-audio.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const add = (a: WallA): WallA => (voice[a.question_id] ? { ...a, audio: voice[a.question_id] } : a);
+  // Her video answers (10 Dec 2026): on her Vimeo, private to the app. answer-video.json maps the question id to
+  // "<vimeo id>" or "<vimeo id>/<privacy hash>". A video answer shows the video in place of the voice player.
+  const vids: Record<string, string> = await fetch("/scrumptious-confessions/answer-video.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const add = (a: WallA): WallA => ({ ...a, ...(voice[a.question_id] ? { audio: voice[a.question_id] } : {}), ...(vids[a.question_id] ? { video: vids[a.question_id] } : {}) });
   return { ...w, thisWeek: w.thisWeek.map(add), answers: w.answers.map(add) };
 }
 const normQ = (x: string) => x.toLowerCase().replace(/['\u2018\u2019`]/g, "").replace(/[^a-z0-9\s]/g, " ");
@@ -1158,6 +1161,15 @@ function YourTurn() {
   );
 }
 
+/* A video answer from Juliette's Vimeo (10 Dec 2026), portrait, plays inside the app. */
+function AnswerVideo({ v }: { v: string }) {
+  const [id, h] = v.split("/");
+  return (
+    <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl border border-[#DDC98E]/30 bg-black" style={{ aspectRatio: "9 / 16" }}>
+      <iframe src={`https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ""}badge=0&autopause=0&title=0&byline=0&portrait=0&dnt=1`} className="h-full w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen title="My answer" />
+    </div>
+  );
+}
 function AnswerItem({ a, open, onOpen }: { a: WallA; open: boolean; onOpen: () => void }) {
   return (
     <div className="rounded-2xl border border-[#DDC98E]/25">
@@ -1165,7 +1177,7 @@ function AnswerItem({ a, open, onOpen }: { a: WallA; open: boolean; onOpen: () =
         <span className="text-[16px] leading-snug">{a.question}</span>
         <span className="shrink-0 text-[#DDC98E]">{open ? "\u2212" : "+"}</span>
       </button>
-      {open && <div className="space-y-3 px-4 pb-5 text-[15px] leading-relaxed text-[#cfc8bb]">{a.audio && <div className="pb-1"><SpeedPlayer src={a.audio} label="Hear my answer" /></div>}{a.answer.split(/\n+/).map((x, i) => <p key={i}>{x}</p>)}</div>}
+      {open && <div className="space-y-3 px-4 pb-5 text-[15px] leading-relaxed text-[#cfc8bb]">{a.video ? <div className="pb-1"><AnswerVideo v={a.video} /></div> : a.audio && <div className="pb-1"><SpeedPlayer src={a.audio} label="Hear my answer" /></div>}{a.answer.split(/\n+/).map((x, i) => <p key={i}>{x}</p>)}</div>}
     </div>
   );
 }
