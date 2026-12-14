@@ -45,7 +45,7 @@ export const CONFESSIONS_URL = "https://feelfullyyou.com/scrumptious-confessions
 // 24 Nov 2026: while Kate's bundle runs, the button goes straight to checkout with the £55-a-month code.
 export const CONFESSIONS_LHL_URL = "https://app.feelfullyyou.com/api/confessions/checkout?code=LETHERLAND";
 // 20 Nov 2026 (Juliette): the Scrumptiousness Journal is part of Let Her Land, the whole journal, worth £27.
-// Opening it from Let Her Land before the offer ends keeps it open on that phone (flag below).
+// Opening it from Let Her Land keeps it open on that phone for good, no end date (Juliette, 14 Dec 2026).
 export const SJ_URL = "/practice/scrumptiousness-journal?from=let-her-land";
 export const SJ_LHL_FLAG = "ffy.sj.lhl";
 

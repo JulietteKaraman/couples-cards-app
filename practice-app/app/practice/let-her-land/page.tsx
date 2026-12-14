@@ -1555,7 +1555,7 @@ function Hub({ name, fracs, dones, resume, open, partLabel }: {
         })}
       </div>
 
-      <a href={SJ_URL} data-testid="sj-tile" onClick={() => { try { if (lhlOfferOn() && !localStorage.getItem(SJ_LHL_FLAG)) localStorage.setItem(SJ_LHL_FLAG, new Date().toISOString()); } catch {} count("lhl_sj_open"); }}
+      <a href={SJ_URL} data-testid="sj-tile" onClick={() => { try { if (!localStorage.getItem(SJ_LHL_FLAG)) localStorage.setItem(SJ_LHL_FLAG, new Date().toISOString()); } catch {} count("lhl_sj_open"); }}
         className="lhl-card mt-3 flex w-full items-center gap-4 overflow-hidden rounded-3xl border-[1.5px] border-[#DDC98E] bg-[rgba(13,53,53,0.35)] p-3 text-left">
         <span className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-2xl">
           <Image src={PHOTOS.journalApp.src} alt="" fill sizes="84px" className="object-cover" />
