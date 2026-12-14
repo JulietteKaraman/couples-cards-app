@@ -13,7 +13,7 @@ export const CONFESSION_STORIES: ConfessionStory[] = [
   // Recorded 23 Nov 2026 (her own twist on the vigilance centre). Title, line and card approved by Juliette 23 Nov.
   { id: "table-by-the-wall", publish_on: "2026-12-07", title: "The table by the wall", line: "The one about a restaurant in Edinburgh, and why her body wants the wall behind her.", audio: "/scrumptious-confessions/audio/confession-2026-12-07-b7e43f15.m4a" },
   // Recorded 14 Dec 2026 ("14 dec.m4a"). Put live on Juliette's yes in chat, 14 Dec. Title and line from the Confessions notes page (number 10).
-  { id: "do-that-over", publish_on: "2026-12-14", title: "Can we do that over?", line: "The one about the three words that saved an evening.", audio: "/scrumptious-confessions/audio/confession-2026-12-14-2a5ee502.m4a" },
+  { id: "do-that-over", publish_on: "2026-12-14", title: "Can we do that over?", line: "The one about the four words that saved an evening.", audio: "/scrumptious-confessions/audio/confession-2026-12-14-2a5ee502.m4a" },
 ];
 
 export const CONFESSION_CARDS: ConfessionCard[] = [
