@@ -12,6 +12,8 @@ export const CONFESSION_STORIES: ConfessionStory[] = [
   // 23 Nov 2026 (Juliette): "Tilt your beard" is a Smut Story, not a confession. It now lives in the Library's Smut Stories.
   // Recorded 23 Nov 2026 (her own twist on the vigilance centre). Title, line and card approved by Juliette 23 Nov.
   { id: "table-by-the-wall", publish_on: "2026-12-07", title: "The table by the wall", line: "The one about a restaurant in Edinburgh, and why her body wants the wall behind her.", audio: "/scrumptious-confessions/audio/confession-2026-12-07-b7e43f15.m4a" },
+  // Recorded 14 Dec 2026 ("14 dec.m4a"). Put live on Juliette's yes in chat, 14 Dec. Title and line from the Confessions notes page (number 10).
+  { id: "do-that-over", publish_on: "2026-12-14", title: "Can we do that over?", line: "The one about the three words that saved an evening.", audio: "/scrumptious-confessions/audio/confession-2026-12-14-2a5ee502.m4a" },
 ];
 
 export const CONFESSION_CARDS: ConfessionCard[] = [
@@ -21,6 +23,7 @@ export const CONFESSION_CARDS: ConfessionCard[] = [
   { id: "touch-you-put-up-with", publish_on: "2026-11-24", prompt: "Tell me a kind of touch you put up with, and what you'd rather have instead." },
   { id: "no-never-said", publish_on: "2026-12-01", prompt: "Tell me about a no you never said out loud." },
   { id: "safest-in-a-room", publish_on: "2026-12-08", prompt: "Tell me where you feel safest in a busy room." }, // goes with The table by the wall (approved 23 Nov)
+  { id: "truly-met", publish_on: "2026-12-15", prompt: "Tell me the last time you felt truly met." }, // goes with Can we do that over? (her plan for 14 Dec, named in the recording)
   // Second card (Juliette 17 Nov: "maybe 2 different cards"): Tuesday's echoes the confession, Saturday's moves them on.
   { id: "safe-enough", publish_on: "2026-11-28", prompt: "Tell me what makes you feel safe enough to be touched." },
   { id: "need-to-hear", publish_on: "2026-12-05", prompt: "Tell me what you need to hear before you can say yes." },
