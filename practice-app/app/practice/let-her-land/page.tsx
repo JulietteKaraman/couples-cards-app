@@ -35,6 +35,32 @@ const K = {
 };
 const CONTACT_KEY = "ffy.freebie.contact.v1";
 
+// 14 Dec 2026 (Juliette): Kate's Already Her bundle ended on 13 Dec. New visitors are sent to the
+// book; women who already signed up (on this phone, or who say so) keep Let Her Land.
+const BUNDLE_ENDS = Date.parse("2026-12-14T00:00:00Z");
+const BOOK_URL = "https://feelfullyyou.com/where-did-the-touch-go";
+const LATE_KEY = "ffy.lhl.signedupbefore";
+
+function BundleClosed({ onEarlier }: { onEarlier: () => void }) {
+  return (
+    <section data-testid="bundle-closed" className="mx-auto mt-10 max-w-md text-center">
+      <p className="text-xs uppercase tracking-[0.18em] text-[#DDC98E]">The Already Her bundle</p>
+      <h1 className="mt-3 text-[30px] leading-tight text-ffy-cream">The bundle has closed</h1>
+      <p className="mt-4 text-[16px] leading-relaxed text-[#f1ece2]">
+        Let Her Land was my gift for Kate&apos;s Already Her bundle, which ended on 13 December.
+        If you&apos;d like to keep going, everything I teach about letting yourself be touched again is in my book,
+        Where Did the Touch Go?
+      </p>
+      <a href={BOOK_URL} className="mt-7 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#EEDE80] px-6 text-[16px] font-semibold text-[#070707]">
+        See the book, £17
+      </a>
+      <button type="button" onClick={onEarlier} className="mt-5 min-h-[44px] text-[14px] text-[#DDC98E] underline underline-offset-4">
+        I signed up before 14 December
+      </button>
+    </section>
+  );
+}
+
 type Pos = { part: number; i: number };
 type Prog = { r: number[]; d: boolean[] }; // furthest screen reached, and finished, per part
 type Entry = { d: string; slot: "am" | "pm"; b: number; a: number };
@@ -1693,6 +1719,20 @@ export default function LetHerLand() {
   };
 
   const inPart = opened && pos.part > 0;
+
+  const [lateOk, setLateOk] = useState(false);
+  useEffect(() => {
+    try { if (localStorage.getItem(LATE_KEY) === "1") setLateOk(true); } catch { /* no storage */ }
+  }, []);
+  if (ready && now >= BUNDLE_ENDS && !opened && !lateOk) {
+    return (
+      <main className="wssr min-h-screen bg-[#070707] text-ffy-cream [background-image:radial-gradient(110%_55%_at_50%_0%,rgba(13,53,53,0.9)_0%,rgba(7,7,7,0)_70%)]">
+        <div className="mx-auto max-w-2xl px-5 pb-16 pt-6">
+          <BundleClosed onEarlier={() => { try { localStorage.setItem(LATE_KEY, "1"); } catch { /* fine */ } setLateOk(true); }} />
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="wssr min-h-screen bg-[#070707] text-ffy-cream [background-image:radial-gradient(110%_55%_at_50%_0%,rgba(13,53,53,0.9)_0%,rgba(7,7,7,0)_70%)]">
