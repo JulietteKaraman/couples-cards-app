@@ -1970,7 +1970,7 @@ export const theUnspokenDistance: PracticeCollection = {
         },
         {
           "kind": "p",
-          "text": "If you haven't taken it yet, the Touch Reset Quiz maps your Touch Pattern and your Pleasure Language in five minutes."
+          "text": "If you haven't taken it yet: The Touch Reset Quiz. Where Did the Touch Go? Eleven quick taps. Your body answers."
         },
         {
           "kind": "link",

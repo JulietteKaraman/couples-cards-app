@@ -235,7 +235,7 @@ export const whenSheGoesQuiet: PracticeCollection = {
         { kind: "p", text: "If this free guide opened something, that one takes you all the way in." },
         { kind: "link", text: "Explore The Unspoken Distance →", href: "https://feelfullyyou.com/the-unspoken-distance" },
         { kind: "quote", text: "The Touch Reset Quiz" },
-        { kind: "p", text: "Five minutes, not a score. Meet the pattern your body runs to keep touch safe, and the one it has been quietly starving for." },
+        { kind: "p", text: "Where Did the Touch Go? Eleven quick taps. Your body answers." },
         { kind: "link", text: "Take the Free Touch Reset Quiz →", href: "https://feelfullyyou.com/touch-reset-quiz" },
         { kind: "p", text: "Tell me what is actually happening for you. What she said. What shifted. Where you are right now.", emphasis: "bold" },
         { kind: "p", text: "My DMs are open. I read them. Send me a message, @juliettekaraman.", emphasis: "accent" },

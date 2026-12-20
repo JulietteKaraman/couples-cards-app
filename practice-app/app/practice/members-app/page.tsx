@@ -21,7 +21,7 @@ import { useEffect, useState } from "react";
 import { CollectionGate } from "@/components/auth/CollectionGate";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { getRecentCheckins, logCheckin, type StateCheckin, type TouchState } from "@/lib/entitlements/checkins";
-import type { MemberStack } from "@/lib/kit/stack";
+import { BOOK_URL, TOUCH_READINGS, type MemberStack } from "@/lib/kit/stack";
 
 const STATES: { key: TouchState; label: string; move: string }[] = [
   { key: "braced", label: "Braced", move: "Move one rung: exhale." },
@@ -77,7 +77,9 @@ function MembersAppContent() {
     setLoggingState(null);
   }
 
-  const hasStack = !!stack && (stack.pattern || stack.pleasureLanguage || stack.touchLanguage);
+  // New quiz reading first; the old stack only shows when there is no reading.
+  const reading = stack?.reading ? TOUCH_READINGS[stack.reading] : null;
+  const hasStack = !reading && !!stack && (stack.pattern || stack.pleasureLanguage || stack.touchLanguage);
 
   return (
     <main className="min-h-screen bg-ffy-cream">
@@ -91,12 +93,25 @@ function MembersAppContent() {
 
         <p className="mt-6 text-xs uppercase tracking-[0.15em] text-ffy-gold-deep">Members App</p>
         <h1 className="mt-2 font-display text-3xl font-semibold leading-tight text-ffy-teal sm:text-4xl">
-          Your stack
+          {hasStack ? "Your stack" : "Your reading"}
         </h1>
 
         {/* R1: the member's real quiz result, reflected back, not re-asked. */}
         {stackLoading ? (
-          <p className="mt-4 text-ffy-brown">Loading your stack…</p>
+          <p className="mt-4 text-ffy-brown">Loading your reading…</p>
+        ) : reading ? (
+          <div className="mt-6 rounded-2xl border border-ffy-border bg-white/70 p-6">
+            <p className="text-xs uppercase tracking-[0.15em] text-ffy-gold-deep">The Touch Reset Quiz</p>
+            <p className="mt-2 font-display text-2xl font-semibold text-ffy-teal">{reading.name}</p>
+            <p className="mt-2 text-lg text-ffy-black">{reading.headline}</p>
+            <p className="mt-4 text-ffy-black">Start with Chapter {reading.chapter}</p>
+            <a
+              href={BOOK_URL}
+              className="mt-4 inline-block rounded-full bg-ffy-teal px-5 py-3 font-display text-sm font-medium text-ffy-cream"
+            >
+              Where Did the Touch Go? →
+            </a>
+          </div>
         ) : hasStack ? (
           <div className="mt-6 rounded-2xl border border-ffy-border bg-white/70 p-6">
             {stack?.pattern && (
@@ -118,15 +133,16 @@ function MembersAppContent() {
           // E7: no quiz result on file for this email — offer the quiz
           // itself as the first step, not a blank or broken screen.
           <div className="mt-6 rounded-2xl border border-ffy-border bg-white/70 p-6">
-            <p className="text-ffy-black">You haven&rsquo;t taken the Touch Reset Quiz yet.</p>
+            <p className="text-ffy-black">You haven&rsquo;t taken The Touch Reset Quiz yet.</p>
+            <p className="mt-1 font-display italic text-ffy-gold-deep">Where Did the Touch Go?</p>
             <p className="mt-2 text-sm text-ffy-brown">
-              Two minutes, not a score. Your reading lands in your inbox.
+              Eleven quick taps. Your reading lands in your inbox.
             </p>
             <a
               href="https://feelfullyyou.com/touch-reset-quiz"
               className="mt-4 inline-block rounded-full bg-ffy-teal px-5 py-3 font-display text-sm font-medium text-ffy-cream"
             >
-              Take the Touch Reset Quiz →
+              Take The Touch Reset Quiz →
             </a>
           </div>
         )}
