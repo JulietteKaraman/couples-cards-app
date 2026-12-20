@@ -235,6 +235,7 @@ export function PleasureQuiz({ onDone, onChooseMyself, doneLabel = "Open my Touc
             </span>
           ))}
         </div>
+        <p className="mt-4 text-[13px] text-[#8f877a]">The five Pleasure Languages come from Jaiya&rsquo;s Erotic Blueprints.</p>
         <button type="button" onClick={() => onDone(order, mix)}
           className="mt-7 inline-flex min-h-[58px] w-full items-center justify-center rounded-full px-6 font-display text-[17px] font-medium active:scale-[0.98]"
           style={{ background: st.color, color: st.ink }}>
