@@ -120,8 +120,7 @@ function MembersAppContent() {
           <div className="mt-6 rounded-2xl border border-ffy-border bg-white/70 p-6">
             <p className="text-ffy-black">You haven&rsquo;t taken the Touch Reset Quiz yet.</p>
             <p className="mt-2 text-sm text-ffy-brown">
-              Five minutes, not a score. This is where your stack comes from, take it now and this
-              page will open with your real result next time.
+              Two minutes, not a score. Your reading lands in your inbox.
             </p>
             <a
               href="https://feelfullyyou.com/touch-reset-quiz"

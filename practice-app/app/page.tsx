@@ -391,8 +391,8 @@ function LibraryContent() {
           <span className="flex flex-1 flex-col justify-center px-4 py-4">
             <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#7a6236]">Free · two minutes</span>
             <span className="font-display mt-1 text-[1.45rem] font-semibold leading-[1.1]">The Touch Reset Quiz</span>
-            <span className="font-display mt-0.5 text-[1.05rem] italic leading-snug text-[#A88538]">Where did the touch go?</span>
-            <span className="mt-1.5 text-[14px] leading-snug text-[#1c1714]">Sixteen quick taps. Your body answers.</span>
+            <span className="font-display mt-0.5 text-[1.05rem] italic leading-snug text-[#A88538]">Where Did the Touch Go?</span>
+            <span className="mt-1.5 text-[14px] leading-snug text-[#1c1714]">Eleven quick taps. Your body answers.</span>
             <span className="mt-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#0D3535]">Take the Touch Reset Quiz &rarr;</span>
           </span>
         </a>
