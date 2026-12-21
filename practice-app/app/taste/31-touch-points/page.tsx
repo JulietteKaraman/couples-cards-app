@@ -19,9 +19,8 @@ import type { ContentBlock } from "@/lib/content/blocks";
 // The written parts deepen the recording, they never repeat it word for word.
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["italic", "normal"] });
-const BUY = "https://feelfullyyou.com/31-touch-points";
-// 2 Dec 2026, Juliette: catch them at the end of the strawberry with the Trace first, 31 days second.
-const TRACE = "https://feelfullyyou.com/the-trace";
+// 21 Dec 2026, Juliette: one offer at the end of the strawberry, The Steer. The Trace is offered on
+// The Steer's thank-you page, and 31 Touch Points is the add-on at The Steer checkout.
 const STEER = "https://feelfullyyou.com/steer";
 
 const before: ContentBlock[] = [
@@ -232,55 +231,6 @@ export default function TasteThirtyOneTouchPoints() {
               className="mt-7 inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-7 text-[17px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]"
             >
               Get The Steer · £7
-            </a>
-          </div>
-        </div>
-
-        <div className="relative mt-6 overflow-hidden rounded-3xl border border-[rgba(221,201,142,0.55)]">
-          <Image src="/31-touch-points/hand-along-jaw.jpg" alt="Alex's hand tracing Juliette's jaw, her eyes closed" fill sizes="(max-width: 640px) 100vw, 640px" className="origin-center scale-[1.08] object-cover" style={{ objectPosition: "50% 58%" }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.25)] via-[rgba(7,7,7,0.6)] to-[rgba(7,7,7,0.94)]" />
-          <div className="relative flex min-h-[560px] flex-col justify-end p-7 text-left">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Then, to feel more of that</p>
-            <h2 className={`${serif.className} mt-3 text-[46px] font-medium leading-[1.02] text-[#f1ece2]`}>He leads.<br /><em className="text-[#DDC98E]">She receives.</em></h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">The strawberry was three minutes. The Trace is ten, and it&rsquo;s where the wanting wakes up. My voice tells him every step, so all she has to do is feel.</p>
-            <ul className="mt-5 space-y-2.5 text-[15px] text-[#f1ece2]">
-              {["Fully clothed. Ten minutes.", "My voice guides you both.", "Opens on your phone the minute you pay."].map((t) => (
-                <li key={t} className="flex items-center gap-3">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#DDC98E" /><path d="M7 12.5l3.3 3.2L17 9" stroke="#070707" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={TRACE}
-              onClick={() => count("taster_trace_click", 0)}
-              className="mt-7 inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-7 text-[17px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]"
-            >
-              Try The Trace · £17
-            </a>
-          </div>
-        </div>
-
-        <div className="relative mt-6 overflow-hidden rounded-3xl border border-[rgba(221,201,142,0.35)]">
-          <Image src="/31-touch-points/ja-cheek-kiss-laughing.jpg" alt="Juliette hugging Alex from behind, kissing his cheek, both laughing" fill sizes="(max-width: 640px) 100vw, 640px" className="object-cover" style={{ objectPosition: "50% 26%" }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.2)] via-[rgba(7,7,7,0.62)] to-[rgba(7,7,7,0.94)]" />
-          <div className="relative flex min-h-[560px] flex-col justify-end p-7 text-left">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Or all 31 days</p>
-            <h2 className={`${serif.className} mt-3 text-[42px] font-medium leading-[1.04] text-[#f1ece2]`}>Thirty-one days.<br /><em className="text-[#DDC98E]">All different.</em></h2>
-            <ul className="mt-5 space-y-2 text-[15px] text-[#f1ece2]">
-              <li>🔒 The Kitchen Spin</li>
-              <li>🔒 The Neck Kiss</li>
-              <li>🔒 Telly Hands</li>
-              <li>🔒 Greedy Hands</li>
-              <li className="text-[#cfc8bb]">…and 27 more</li>
-            </ul>
-            <p className="mt-4 text-[15px] text-[#e6dfd1]">One a day, my voice in your ear, a few minutes each. Day one opens the minute you join.</p>
-            <a
-              href={BUY}
-              onClick={() => count("taster_buy_click", 0)}
-              className="mt-7 inline-flex min-h-[56px] w-full items-center justify-center rounded-full border-[1.5px] border-[#DDC98E] px-7 text-[17px] font-semibold text-[#DDC98E] transition hover:bg-[rgba(221,201,142,0.14)]"
-            >
-              Get all 31 · £27
             </a>
           </div>
         </div>
