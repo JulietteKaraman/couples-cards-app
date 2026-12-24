@@ -7,7 +7,7 @@ import touchData from "@/lib/content/yes-maybe-not-today-touches.json";
 // plus the time. Never a user id, email, IP address, share link or any text they typed.
 // The request is read for those five fields only: no headers, no cookies, nothing else is looked at.
 // Fire-and-forget: a failure here never affects the page.
-const EVENTS = new Set(["ymnt_open", "ymnt_done", "ymnt_shared", "ymnt_compare_done", "ymnt_buy_click", "ymnt_answer", "ymnt_answer_undo"]);
+const EVENTS = new Set(["ymnt_open", "ymnt_done", "ymnt_shared", "ymnt_compare_done", "ymnt_buy_click", "ymnt_buy_one_touch", "ymnt_answer", "ymnt_answer_undo"]);
 const ANSWER_EVENTS = new Set(["ymnt_answer", "ymnt_answer_undo"]);
 const TOUCHES = new Set(touchData.sections.flatMap((s) => s.touches.map((t) => t.id)));
 const SIDES = new Set(["giving", "receiving"]);

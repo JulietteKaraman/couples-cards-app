@@ -11,12 +11,14 @@
 // lib/content/yes-maybe-not-today.ts.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { FreeEmailGate } from "@/components/FreeEmailGate";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { countYmnt } from "@/lib/count-ymnt";
 import {
-  type Answers, type Colour, type Iam, type Side,
+  type Answers, type Colour, type Iam, type Side, type With,
   ALL_TOUCHES, BLACK_NOTE, COLOURS, COLOUR_BY_ID, COPY, IAM, KINKY_ID, KINKY_IDS, MAP_HEADING, MAP_ORDER,
+  ONE_TOUCH_DECK, ONE_TOUCH_PRICE, ONE_TOUCH_URL, WITH,
   RED_VS_BLACK, SECTIONS, THIRTY_ONE_DECK, THIRTY_ONE_PRICE, THIRTY_ONE_URL, TOUCH_MAP_URL, VERDICT_ORDER, YMNT_FREEBIE, YMNT_PATH,
   answeredCount, buildMap, compare, makeHash, parseHash,
 } from "@/lib/content/yes-maybe-not-today";
@@ -36,6 +38,9 @@ const OWN_KEY = "ffy.ymnt.v1";
 // A partner who opens a share link gets a fresh list of their own, kept apart from any list of theirs already on the phone.
 const PARTNER_KEY = "ffy.ymnt.partner.v1";
 const IAM_KEY = "ffy.ymnt.iam.v1";
+// On my own or with a partner (Juliette, 24 Dec 2026): couples are offered 31 Touch Points, people on their own One Touch.
+// Kept on the phone only, never counted or sent.
+const WITH_KEY = "ffy.ymnt.with.v1";
 
 function load(key: string, sig?: string): Store {
   try {
@@ -49,7 +54,9 @@ function load(key: string, sig?: string): Store {
 }
 
 const serifCls = "font-display font-light";
-const card = "rounded-[22px] border border-[#DDC98E]/25 bg-[#211e19] p-5";
+const card = "rounded-[24px] border border-[#DDC98E]/20 bg-[linear-gradient(160deg,#1f1c17_0%,#171512_100%)] p-5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)]";
+const eyebrow = "text-[11px] font-medium uppercase tracking-[0.22em] text-[#DDC98E]";
+const SHORT: Record<Colour, string> = { green: "Yes", orange: "Maybe", red: "Not today", blue: "Try", black: "No" };
 const gold = "text-[#DDC98E]";
 const btnPrimary = "inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-6 text-[16px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]";
 const btnQuiet = "inline-flex min-h-[48px] w-full items-center justify-center rounded-full border-[1.5px] border-[#DDC98E]/60 px-6 text-[15px] text-[#DDC98E] transition hover:border-[#DDC98E]";
@@ -59,42 +66,83 @@ function TodayLine() {
   return <p className={`${serifCls} mt-4 text-[20px] leading-snug text-[#f1ece2]`}>{COPY.today}</p>;
 }
 
-function KeyBlock() {
+function KeyBlock({ compact = false }: { compact?: boolean }) {
   return (
     <section aria-label="Colour key" className={`${card} mt-5`}>
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">The colour key</p>
-      <ul className="mt-3 space-y-2.5">
+      <p className={eyebrow}>The colour key</p>
+      <ul className={`mt-4 grid gap-2.5 ${compact ? "grid-cols-5" : "grid-cols-1"}`}>
         {COLOURS.map((c) => (
-          <li key={c.id} className="flex items-start gap-3">
+          <li key={c.id} className={compact ? "flex flex-col items-center gap-1.5 text-center" : "flex items-center gap-3 rounded-2xl bg-[#0f0e0c]/60 px-3 py-2.5"}>
             <span
-              className="mt-0.5 h-6 w-6 shrink-0 rounded-full"
+              className={`${compact ? "h-7 w-7" : "h-8 w-8"} shrink-0 rounded-full shadow-[inset_0_-3px_6px_rgba(0,0,0,0.25)]`}
               style={{ background: c.hex, border: c.id === "black" ? "1.5px solid #8f877a" : "none" }}
               aria-hidden="true"
             />
-            <span className="text-[15px] leading-snug text-[#f1ece2]">
-              <span className="font-semibold">{c.name}</span> &ldquo;{c.label}&rdquo;
-              {c.id === "black" ? <span className="text-[#a79f90]"> ({BLACK_NOTE})</span> : null}
-            </span>
+            {compact ? (
+              <span className="text-[11px] leading-tight text-[#e6dfd1]">{c.label}</span>
+            ) : (
+              <span className="text-[15px] leading-snug text-[#f1ece2]">
+                <span className="font-semibold">{c.label}</span>
+                {c.id === "black" ? <span className="block text-[13px] text-[#a79f90]">{BLACK_NOTE}</span> : null}
+              </span>
+            )}
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-[14px] leading-relaxed text-[#cfc8bb]">{RED_VS_BLACK}</p>
+      {!compact ? (
+        <div className="mt-4 grid grid-cols-2 gap-2.5">
+          <div className="rounded-2xl border border-[#D1432F]/40 px-3 py-3">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e98a7b]">Red</p>
+            <p className="mt-1 text-[14px] leading-snug text-[#e6dfd1]">is about today.</p>
+          </div>
+          <div className="rounded-2xl border border-[#8f877a]/60 px-3 py-3">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#cfc8bb]">Definitely not</p>
+            <p className="mt-1 text-[14px] leading-snug text-[#e6dfd1]">is always.</p>
+          </div>
+        </div>
+      ) : null}
+      <p className="sr-only">{RED_VS_BLACK}</p>
     </section>
   );
 }
 
-function IamPick({ value, onPick }: { value: Iam | ""; onPick: (v: Iam | "") => void }) {
+function Hero() {
+  return (
+    <div className="relative mt-5 overflow-hidden rounded-[28px]">
+      <Image
+        src="/31-touch-points/ja-hand-hovering.jpg"
+        alt="Juliette, eyes closed, a hand resting on her neck"
+        width={902}
+        height={1600}
+        priority
+        className="h-[430px] w-full object-cover object-[50%_0%]"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,7,0)_35%,rgba(7,7,7,0.92)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 p-5">
+        <p className={eyebrow}>Free · about 15 minutes</p>
+        <h1 className="mt-2 font-display text-[40px] font-light leading-[1.05] text-[#fefcfa] [text-wrap:balance]">Yes, Maybe, Not Today</h1>
+        <div className="mt-3 flex gap-1.5" aria-hidden="true">
+          {COLOURS.map((c) => (
+            <span key={c.id} className="h-2 w-8 rounded-full" style={{ background: c.hex, border: c.id === "black" ? "1px solid #8f877a" : "none" }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Pills<T extends string>({ label, options, value, onPick }: { label: string; options: readonly { id: T; label: string }[]; value: T | ""; onPick: (v: T | "") => void }) {
   return (
     <div className="mt-5">
-      <p className="text-[13px] text-[#a79f90]">{COPY.iamLabel}</p>
+      <p className="text-[13px] text-[#a79f90]">{label}</p>
       <div className="mt-2 flex flex-wrap gap-2">
-        {IAM.map((o) => (
+        {options.map((o) => (
           <button
             key={o.id}
             type="button"
             aria-pressed={value === o.id}
             onClick={() => onPick(value === o.id ? "" : o.id)}
-            className={`min-h-[44px] rounded-full border px-4 text-[14px] ${value === o.id ? "border-[#DDC98E] bg-[rgba(221,201,142,0.15)] text-[#f1ece2]" : "border-[#DDC98E]/30 text-[#f1ece2]/80"}`}
+            className={`min-h-[44px] rounded-full border px-4 text-[14px] transition ${value === o.id ? "border-[#DDC98E] bg-[rgba(221,201,142,0.16)] text-[#fefcfa]" : "border-[#DDC98E]/30 text-[#f1ece2]/80 hover:border-[#DDC98E]/60"}`}
           >
             {o.label}
           </button>
@@ -102,6 +150,10 @@ function IamPick({ value, onPick }: { value: Iam | ""; onPick: (v: Iam | "") => 
       </div>
     </div>
   );
+}
+
+function IamPick({ value, onPick }: { value: Iam | ""; onPick: (v: Iam | "") => void }) {
+  return <Pills label={COPY.iamLabel} options={IAM} value={value} onPick={onPick} />;
 }
 
 function Dyad() {
@@ -113,39 +165,86 @@ function Dyad() {
   );
 }
 
-// One offer (R16). Someone who already owns 31 Touch Points sees the Touch Map step instead (R17).
-function EndScreen({ iam }: { iam: Iam | "" }) {
+// One offer (R16), split by Juliette 24 Dec 2026: with a partner, 31 Touch Points; on their own, One Touch.
+// Someone who already owns the one for them sees the Touch Map step instead (R17).
+function OfferCard({ img, alt, title, line, href, cta, guarantee, onClick, testid }: { img: string; alt: string; title: string; line: string; href: string; cta: string; guarantee: string; onClick: () => void; testid: string }) {
+  return (
+    <div data-testid={testid} className="overflow-hidden rounded-[28px] border border-[#DDC98E]/60 bg-[#0D3535]/60 shadow-[0_24px_60px_-30px_rgba(0,0,0,1)]">
+      <Image src={img} alt={alt} width={1000} height={1000} className="h-[220px] w-full object-cover object-[50%_30%]" />
+      <div className="p-6 text-center">
+        <p className={eyebrow}>Your next step</p>
+        <h2 className={`${serifCls} mt-2 text-[34px] leading-tight text-[#fefcfa]`}>{title}</h2>
+        <p className="mt-2 text-[16px] leading-relaxed text-[#e6dfd1]">{line}</p>
+        <a href={href} onClick={onClick} className={`${btnPrimary} mt-5`}>{cta}</a>
+        <p className="mt-4 text-[13px] leading-relaxed text-[#cfc8bb]">{guarantee}</p>
+      </div>
+    </div>
+  );
+}
+
+function EndScreen({ iam, withWho, onWith }: { iam: Iam | ""; withWho: With | ""; onWith: (v: With | "") => void }) {
   const { user, entitledCollections, entitlementsReady } = useAuth();
   // Ownership can only be known when signed in; signed out, the offer shows.
   if (user && !entitlementsReady) return <div className="mt-10 min-h-[160px]" aria-busy="true" />;
-  const owns = !!user && entitledCollections.includes(THIRTY_ONE_DECK);
+  if (!withWho) {
+    return (
+      <section data-testid="end-ask" className={`${card} mt-10 text-center`}>
+        <p className={eyebrow}>Your next step</p>
+        <p className={`${serifCls} mt-3 text-[24px] leading-snug text-[#fefcfa]`}>{COPY.withAsk}</p>
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
+          {WITH.map((o) => (
+            <button key={o.id} type="button" onClick={() => onWith(o.id)} className={btnQuiet}>{o.label}</button>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  const solo = withWho === "solo";
+  const owns = !!user && entitledCollections.includes(solo ? ONE_TOUCH_DECK : THIRTY_ONE_DECK);
   if (owns) {
     return (
       <section data-testid="end-touch-map" className={`${card} mt-10 text-center`}>
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">{COPY.ownerLine}</p>
-        <p className={`${serifCls} mt-3 text-[24px] leading-snug text-[#f1ece2]`}>{COPY.touchMapQuiet}</p>
+        <p className={eyebrow}>{solo ? COPY.ownerLineSolo : COPY.ownerLine}</p>
+        <p className={`${serifCls} mt-3 text-[24px] leading-snug text-[#fefcfa]`}>{COPY.touchMapQuiet}</p>
         <a href={TOUCH_MAP_URL} className={`${btnPrimary} mt-5`}>See The Touch Map</a>
       </section>
     );
   }
   return (
     <section data-testid="end-offer" className="mt-10">
-      <div className="rounded-3xl border-2 border-[#DDC98E] bg-[rgba(13,53,53,0.55)] p-6 text-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">Your next step</p>
-        <h2 className={`${serifCls} mt-2 text-[32px] leading-tight text-[#f1ece2]`}>31 Touch Points</h2>
-        <p className="mt-2 text-[16px] leading-relaxed text-[#e6dfd1]">{COPY.offerLine}</p>
-        <a
+      {solo ? (
+        <OfferCard
+          testid="offer-one-touch"
+          img="/offers/sales/one-touch.jpg"
+          alt="One Touch"
+          title="One Touch"
+          line={COPY.oneTouchLine}
+          href={ONE_TOUCH_URL}
+          cta={`Get One Touch · ${ONE_TOUCH_PRICE}`}
+          guarantee={COPY.oneTouchGuarantee}
+          onClick={() => countYmnt("ymnt_buy_one_touch", { iam: iam || undefined })}
+        />
+      ) : (
+        <OfferCard
+          testid="offer-31tp"
+          img="/31-touch-points/ja-pool-foreheads.jpg"
+          alt="Juliette and Alex holding each other"
+          title="31 Touch Points"
+          line={COPY.offerLine}
           href={THIRTY_ONE_URL}
+          cta={`Get 31 Touch Points · ${THIRTY_ONE_PRICE}`}
+          guarantee={COPY.guarantee}
           onClick={() => countYmnt("ymnt_buy_click", { iam: iam || undefined })}
-          className={`${btnPrimary} mt-5`}
-        >
-          Get 31 Touch Points · {THIRTY_ONE_PRICE}
-        </a>
-        <p className="mt-4 text-[13px] leading-relaxed text-[#cfc8bb]">{COPY.guarantee}</p>
-      </div>
+        />
+      )}
       <p className="mt-5 text-center text-[14px] leading-relaxed text-[#a79f90]">
         When you want your whole body mapped, that&apos;s{" "}
         <a href={TOUCH_MAP_URL} className="text-[#DDC98E] underline underline-offset-4">The Touch Map</a>.
+      </p>
+      <p className="mt-3 text-center">
+        <button type="button" onClick={() => onWith(solo ? "couple" : "solo")} className="min-h-[44px] text-[13px] text-[#a79f90] underline underline-offset-4">
+          {solo ? "Doing this with a partner?" : "Doing this on your own?"}
+        </button>
       </p>
     </section>
   );
@@ -154,10 +253,10 @@ function EndScreen({ iam }: { iam: Iam | "" }) {
 function ColourRow({ side, value, onPick, touchText }: { side: Side; value?: Colour; onPick: (c: Colour) => void; touchText: string }) {
   const sideLabel = side === "giving" ? "Giving" : "Receiving";
   return (
-    <div className="mt-3">
+    <div className="mt-4">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-[#DDC98E]">{sideLabel}</span>
-        <span className="text-right text-[13px] text-[#a79f90]">{value ? COLOUR_BY_ID[value].label : "Tap a colour"}</span>
+        <span className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#DDC98E]">{sideLabel}</span>
+        <span className="text-right text-[13px] text-[#cfc8bb]">{value ? COLOUR_BY_ID[value].label : <span className="text-[#7d766a]">Tap a colour</span>}</span>
       </div>
       <div className="mt-2 grid grid-cols-5 gap-2">
         {COLOURS.map((c) => {
@@ -169,15 +268,21 @@ function ColourRow({ side, value, onPick, touchText }: { side: Side; value?: Col
               aria-pressed={on}
               aria-label={`${touchText}, ${sideLabel.toLowerCase()}: ${c.name}, ${c.label}`}
               onClick={() => onPick(c.id)}
-              className={`flex min-h-[48px] w-full items-center justify-center rounded-2xl text-[18px] font-bold transition ${on ? "ring-2 ring-[#FEFCFA] ring-offset-2 ring-offset-[#211e19]" : ""}`}
-              style={{
-                background: c.hex,
-                color: c.ink,
-                border: c.id === "black" ? "1.5px solid #8f877a" : "none",
-                opacity: value && !on ? 0.4 : 1,
-              }}
+              className="group flex flex-col items-center gap-1"
             >
-              {on ? "✓" : ""}
+              <span
+                className={`flex h-12 w-full items-center justify-center rounded-2xl text-[18px] font-bold transition duration-150 group-active:scale-95 ${on ? "scale-[1.04] ring-2 ring-[#FEFCFA] ring-offset-2 ring-offset-[#1b1915]" : ""}`}
+                style={{
+                  background: c.hex,
+                  color: c.ink,
+                  border: c.id === "black" ? "1.5px solid #8f877a" : "none",
+                  opacity: value && !on ? 0.32 : 1,
+                  boxShadow: on ? "0 8px 18px -8px " + c.hex : "inset 0 -4px 8px rgba(0,0,0,0.18)",
+                }}
+              >
+                {on ? "✓" : ""}
+              </span>
+              <span className={`text-[10.5px] leading-none ${on ? "text-[#fefcfa]" : "text-[#8f877a]"}`} aria-hidden="true">{SHORT[c.id]}</span>
             </button>
           );
         })}
@@ -224,6 +329,7 @@ function Practice() {
   const [store, setStore] = useState<Store>(EMPTY);
   const [storageOk, setStorageOk] = useState(true);
   const [iam, setIamState] = useState<Iam | "">("");
+  const [withWho, setWithState] = useState<With | "">("");
   const [shareUrl, setShareUrl] = useState("");
   const [shareOpen, setShareOpen] = useState(false);
   const [backUrl, setBackUrl] = useState("");
@@ -313,6 +419,10 @@ function Practice() {
         iamRef.current = ok;
         setIamState(ok);
       } catch { /* no storage */ }
+      try {
+        const w = JSON.parse(localStorage.getItem(WITH_KEY) || '""');
+        setWithState(partner || (parsed !== null && parsed !== "bad") ? "couple" : WITH.some((o) => o.id === w) ? (w as With) : "");
+      } catch { setWithState(partner ? "couple" : ""); }
       setReady(true);
     };
     init();
@@ -339,6 +449,11 @@ function Practice() {
     iamRef.current = v;
     setIamState(v);
     try { localStorage.setItem(IAM_KEY, JSON.stringify(v)); } catch { /* this visit only */ }
+  };
+
+  const setWith = (v: With | "") => {
+    setWithState(v);
+    try { localStorage.setItem(WITH_KEY, JSON.stringify(v)); } catch { /* this visit only */ }
   };
 
   const setAnswer = (touch: string, side: Side, colour: Colour) => {
@@ -393,6 +508,7 @@ function Practice() {
     flushAll();
     setShareUrl(makeUrl("share"));
     setShareOpen(true);
+    setWith("couple");
     if (!sharedCounted.current) {
       sharedCounted.current = true;
       countYmnt("ymnt_shared", { iam: iamRef.current || undefined });
@@ -426,14 +542,15 @@ function Practice() {
     return (
       <div>
         {notes}
-        <p className="mt-5 text-[17px] leading-relaxed text-[#cfc8bb]">{COPY.what}</p>
-        <p className={`${serifCls} mt-5 text-[22px] leading-snug text-[#f1ece2]`}>{COPY.today}</p>
+        <p className="mt-6 text-[17px] leading-relaxed text-[#cfc8bb]">{COPY.what}</p>
+        <p className={`${serifCls} mt-5 border-l-2 border-[#DDC98E] pl-4 text-[23px] leading-snug text-[#fefcfa]`}>{COPY.today}</p>
         <p className="mt-4 text-[16px] leading-relaxed text-[#e6dfd1]">
           {COPY.glimpseBefore}
           <a href={TOUCH_MAP_URL} className="text-[#DDC98E] underline underline-offset-4">{COPY.glimpseLink}</a>
           {COPY.glimpseAfter}
         </p>
         <KeyBlock />
+        <Pills label={COPY.withLabel} options={WITH} value={withWho} onPick={setWith} />
         <IamPick value={iam} onPick={setIam} />
         <p className="mt-5 text-[13px] leading-relaxed text-[#a79f90]">{COPY.counted}</p>
         <button type="button" onClick={() => go("list", answered > 0 ? sec : 0)} className={`${btnPrimary} mt-6`}>
@@ -456,9 +573,12 @@ function Practice() {
           </div>
         ) : null}
         <TodayLine />
-        <KeyBlock />
+        <KeyBlock compact />
 
-        <nav aria-label="Sections" className="mt-6 grid grid-cols-7 gap-1">
+        <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-[#2a2620]" aria-hidden="true">
+          <div className="h-full rounded-full bg-[linear-gradient(90deg,#3F9B63,#E58A2B,#D1432F,#D8DFE1)] transition-all duration-500" style={{ width: `${((sec + 1) / SECTIONS.length) * 100}%` }} />
+        </div>
+        <nav aria-label="Sections" className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
           {SECTIONS.map((s, i) => {
             const has = s.touches.some((t) => store.a[t.id]);
             return (
@@ -468,16 +588,16 @@ function Practice() {
                 aria-label={`Section ${i + 1}: ${s.name}`}
                 aria-current={i === sec}
                 onClick={() => go("list", i)}
-                className={`min-h-[44px] rounded-xl border text-[14px] ${i === sec ? "border-[#DDC98E] bg-[rgba(221,201,142,0.18)] text-[#f1ece2]" : "border-[#DDC98E]/25 text-[#a79f90]"}`}
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[13px] transition ${i === sec ? "border-[#DDC98E] bg-[rgba(221,201,142,0.18)] text-[#fefcfa]" : "border-[#DDC98E]/25 text-[#a79f90]"}`}
               >
-                {i + 1}{has ? <span className="text-[#DDC98E]">·</span> : null}
+                {s.name}{has ? <span className="ml-1 text-[#DDC98E]">●</span> : null}
               </button>
             );
           })}
         </nav>
 
-        <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]">Section {sec + 1} of {SECTIONS.length}</p>
-        <h2 className={`${serifCls} mt-1 text-[30px] leading-tight text-[#f1ece2]`}>{section.name}</h2>
+        <p className={`${eyebrow} mt-6`}>Section {sec + 1} of {SECTIONS.length}</p>
+        <h2 className={`${serifCls} mt-1 text-[32px] leading-tight text-[#fefcfa]`}>{section.name}</h2>
 
         {section.id === KINKY_ID && !store.skipK ? (
           <button type="button" onClick={skipKinky} className={`${btnQuiet} mt-4`}>{COPY.skipKinky}</button>
@@ -490,9 +610,12 @@ function Practice() {
           </div>
         ) : (
           <div className="mt-4 space-y-4">
-            {section.touches.map((t) => (
+            {section.touches.map((t, i) => (
               <div key={t.id} className={card}>
-                <p className="text-[18px] leading-snug text-[#f1ece2]">{t.text}</p>
+                <div className="flex items-start gap-3">
+                  <span className="mt-1 text-[12px] tabular-nums text-[#7d766a]">{String(i + 1).padStart(2, "0")}</span>
+                  <p className={`${serifCls} text-[21px] leading-snug text-[#fefcfa]`}>{t.text}</p>
+                </div>
                 <ColourRow side="giving" touchText={t.text} value={store.a[t.id]?.giving} onPick={(c) => setAnswer(t.id, "giving", c)} />
                 <ColourRow side="receiving" touchText={t.text} value={store.a[t.id]?.receiving} onPick={(c) => setAnswer(t.id, "receiving", c)} />
               </div>
@@ -528,20 +651,20 @@ function Practice() {
         {notes}
         <TodayLine />
         <KeyBlock />
-        <h2 className={`${serifCls} mt-8 text-[30px] leading-tight text-[#f1ece2]`}>Your map</h2>
+        <h2 className={`${serifCls} mt-8 text-[36px] leading-tight text-[#fefcfa]`}>Your map</h2>
         {!any ? <p className="mt-3 text-[15px] text-[#a79f90]">Nothing marked yet. A touch you leave blank is not a no.</p> : null}
         {MAP_ORDER.map((c) =>
           groups[c].length ? (
-            <section key={c} className="mt-5">
-              <div className="flex items-center gap-3">
-                <span className="h-5 w-5 shrink-0 rounded-full" style={{ background: COLOUR_BY_ID[c].hex, border: c === "black" ? "1.5px solid #8f877a" : "none" }} aria-hidden="true" />
-                <h3 className="text-[16px] font-semibold text-[#f1ece2]">{MAP_HEADING[c]}</h3>
+            <section key={c} className="mt-5 overflow-hidden rounded-[24px] border border-[#DDC98E]/15 bg-[#171512]">
+              <div className="flex items-center gap-3 px-4 py-3" style={{ background: c === "black" ? "#000" : COLOUR_BY_ID[c].hex, color: COLOUR_BY_ID[c].ink }}>
+                <h3 className="text-[16px] font-semibold">{MAP_HEADING[c]}</h3>
+                <span className="ml-auto text-[13px] tabular-nums opacity-80">{groups[c].length}</span>
               </div>
-              <ul className="mt-2 space-y-2">
+              <ul className="divide-y divide-[#DDC98E]/10">
                 {groups[c].map((r) => (
-                  <li key={r.touchId} className="rounded-2xl border border-[#DDC98E]/20 bg-[#211e19] px-4 py-3">
+                  <li key={r.touchId} className="px-4 py-3">
                     <span className="text-[16px] text-[#f1ece2]">{r.text}</span>
-                    <span className="mt-0.5 block text-[13px] uppercase tracking-[0.12em] text-[#a79f90]">{r.sides}</span>
+                    <span className="mt-0.5 block text-[12px] uppercase tracking-[0.14em] text-[#a79f90]">{r.sides}</span>
                   </li>
                 ))}
               </ul>
@@ -559,7 +682,7 @@ function Practice() {
         {shareOpen ? <ShareBox url={shareUrl} onShareNative={canShare ? () => shareNative(shareUrl) : undefined} /> : null}
 
         <Dyad />
-        <EndScreen iam={iam} />
+        <EndScreen iam={iam} withWho={withWho} onWith={setWith} />
       </div>
     );
   }
@@ -573,7 +696,7 @@ function Practice() {
       {notes}
       <TodayLine />
       <KeyBlock />
-      <h2 className={`${serifCls} mt-8 text-[30px] leading-tight text-[#f1ece2]`}>Where you meet</h2>
+      <h2 className={`${serifCls} mt-8 text-[36px] leading-tight text-[#fefcfa]`}>Where you meet</h2>
       {!result ? (
         <p className="mt-3 text-[15px] text-[#a79f90]">{COPY.noOwnYet}</p>
       ) : (
@@ -584,7 +707,7 @@ function Practice() {
                 <h3 className="text-[16px] font-semibold text-[#f1ece2]">{v}</h3>
                 <ul className="mt-2 space-y-2">
                   {result[v].map((r) => (
-                    <li key={r.touchId + r.direction} className="rounded-2xl border border-[#DDC98E]/20 bg-[#211e19] px-4 py-3">
+                    <li key={r.touchId + r.direction} className="rounded-2xl border border-[#DDC98E]/15 bg-[#171512] px-4 py-3">
                       <span className="text-[16px] text-[#f1ece2]">{r.text}</span>
                       <span className="mt-0.5 block text-[13px] uppercase tracking-[0.12em] text-[#a79f90]">{rowDirection(r.direction)}</span>
                     </li>
@@ -617,7 +740,7 @@ function Practice() {
       ) : null}
 
       <Dyad />
-      <EndScreen iam={iam} />
+      <EndScreen iam={iam} withWho={withWho} onWith={setWith} />
     </div>
   );
 }
@@ -629,8 +752,7 @@ export default function YesMaybeNotToday() {
         <a href="/" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-[1.5px] border-[rgba(221,201,142,0.55)] px-4 text-sm text-[#DDC98E] transition hover:border-[#DDC98E]">
           ← FFY app
         </a>
-        <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-[#DDC98E]">Free · about 15 minutes</p>
-        <h1 className="mt-2 font-display text-4xl font-light leading-tight">Yes, Maybe, Not Today</h1>
+        <Hero />
         <FreeEmailGate freebie={YMNT_FREEBIE}>
           <Practice />
         </FreeEmailGate>

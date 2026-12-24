@@ -97,7 +97,7 @@ const iamCounts = ["woman", "man", "non-binary"].map((w) => `${w}: ${rows.filter
 let md = `# Yes, Maybe, Not Today: ${month}\n\n`;
 md += `Anonymous counts only. No names, no emails.\n\n`;
 md += `## The month\n\n| | |\n|---|---|\n`;
-md += `| Opened | ${n("ymnt_open")} |\n| Finished | ${n("ymnt_done")} |\n| Shared with a partner | ${n("ymnt_shared")} |\n| Comparisons seen | ${n("ymnt_compare_done")} |\n| 31 Touch Points clicks | ${n("ymnt_buy_click")} |\n\n`;
+md += `| Opened | ${n("ymnt_open")} |\n| Finished | ${n("ymnt_done")} |\n| Shared with a partner | ${n("ymnt_shared")} |\n| Comparisons seen | ${n("ymnt_compare_done")} |\n| 31 Touch Points clicks (couples) | ${n("ymnt_buy_click")} |\n| One Touch clicks (on their own) | ${n("ymnt_buy_one_touch")} |\n\n`;
 md += `Where an "I am" answer was given (opens and finishes): ${iamCounts.join(", ")}.\n\n`;
 for (const [label, f] of SPLITS) {
   const t = tally(f);

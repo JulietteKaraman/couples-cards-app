@@ -19,6 +19,16 @@ export const TOUCH_MAP_URL = "https://feelfullyyou.com/touch-map";
 export const THIRTY_ONE_URL = "https://feelfullyyou.com/31-touch-points";
 export const THIRTY_ONE_PRICE = "£27";
 export const THIRTY_ONE_DECK = "31-touch-points"; // the collection slug the app checks for ownership
+// Juliette, 24 Dec 2026: 31 Touch Points is for couples. "If they are single the way in is ONE TOUCH."
+// One Touch: £97, seven days of guided touch on your own (feelfullyyou.com/one-touch, brain/canon.md).
+export const ONE_TOUCH_URL = "https://feelfullyyou.com/one-touch";
+export const ONE_TOUCH_PRICE = "£97";
+export const ONE_TOUCH_DECK = "one-touch";
+export type With = "solo" | "couple";
+export const WITH = [
+  { id: "solo", label: "On my own" },
+  { id: "couple", label: "With a partner" },
+] as const;
 
 // ---- The colour key (R5) --------------------------------------------------------------
 export type Colour = "green" | "orange" | "red" | "blue" | "black";
@@ -65,9 +75,14 @@ export const COPY = {
   dyad: "Sit facing each other. Take one touch at a time. Tell me what happened inside you when you read it.",
   dyadFrom: "Where Did the Touch Go?, Chapter 9",
   guarantee: "Do 21 of the 31 days. If it wasn't for you, ask for your money back between day 31 and day 60.",
-  offerLine: "A month of small touch dates for two, on your phone.",
+  offerLine: "A month of small touch dates for the two of you. One short audio a day, starting at three minutes, on your phone.",
+  oneTouchLine: "Seven days of guided touch, just you. Your own hands, your own body, your own pace.",
+  oneTouchGuarantee: "Not for you? Email me within 2 days of starting and I'll refund 90% of what you paid.",
+  withLabel: "Right now I'm doing this",
+  withAsk: "Are you doing this on your own, or with a partner?",
   touchMapQuiet: "When you want your whole body mapped, that's The Touch Map.",
   ownerLine: "You already have 31 Touch Points.",
+  ownerLineSolo: "You already have One Touch.",
   shareExplain: "The link carries your answers inside it, after the # sign, so they never reach a server. Send it yourself, to one person.",
   partnerBanner: "They sent you their answers. Fill in yours first, from a fresh list. You see how you meet when you have finished.",
   backExplain: "Send your answers back, so they can see how you meet too.",

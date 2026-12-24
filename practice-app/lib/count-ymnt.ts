@@ -2,7 +2,7 @@
 // Sends only: the event, a touch id, giving or receiving, a colour, and the person's own "I am" answer.
 // Never a name, email, user id, IP address, free text or the share link. See app/api/count-ymnt/route.ts.
 export type YmntEvent =
-  | "ymnt_open" | "ymnt_done" | "ymnt_shared" | "ymnt_compare_done" | "ymnt_buy_click"
+  | "ymnt_open" | "ymnt_done" | "ymnt_shared" | "ymnt_compare_done" | "ymnt_buy_click" | "ymnt_buy_one_touch"
   | "ymnt_answer" | "ymnt_answer_undo";
 
 export function countYmnt(e: YmntEvent, f: { touch?: string; side?: string; colour?: string; iam?: string } = {}) {

@@ -10,7 +10,7 @@
 -- NOT RUN against the live database. Juliette's yes first.
 create table if not exists public.ymnt_counts (
   id bigserial primary key,
-  event text not null check (event in ('ymnt_open','ymnt_done','ymnt_shared','ymnt_compare_done','ymnt_buy_click','ymnt_answer','ymnt_answer_undo')),
+  event text not null check (event in ('ymnt_open','ymnt_done','ymnt_shared','ymnt_compare_done','ymnt_buy_click','ymnt_buy_one_touch','ymnt_answer','ymnt_answer_undo')),
   touch text,
   side text check (side in ('giving','receiving')),
   colour text check (colour in ('green','orange','red','blue','black')),
