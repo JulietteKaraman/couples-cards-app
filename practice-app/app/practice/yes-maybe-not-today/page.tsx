@@ -115,7 +115,7 @@ function Hero() {
         width={902}
         height={1600}
         priority
-        className="h-[430px] w-full object-cover object-[50%_0%]"
+        className="aspect-[4/5] w-full object-cover object-[50%_0%]"
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,7,0)_35%,rgba(7,7,7,0.92)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 p-5">
