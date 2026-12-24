@@ -84,7 +84,7 @@ function openSpotify(href: string) {
 // admin see every page. Same member check as the Library: a scrumptious-confessions row whose checkout
 // session does not start with "free-", or the admin email. The free fortnight does not unlock it.
 const TASTER_PAGES = 10;
-const MEMBER_URL = "https://feelfullyyou.com/scrumptious-confessions-membership";
+const MEMBER_URL = "https://feelfullyyou.com/confessions-waitlist"; // 24 Dec 2026: Confessions is paused to new members, so the join door is the waitlist
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 // The first words of a page, for the contents list.
@@ -623,8 +623,8 @@ export default function ScrumptiousnessJournal() {
           </div>
           <div className="mt-8 rounded-3xl border-[1.5px] border-[rgba(221,201,142,0.55)] bg-[rgba(13,53,53,0.45)] p-7 text-center shadow-[0_0_40px_-18px_rgba(221,201,142,0.6)]" data-testid="locked">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DDC98E]">The Scrumptiousness Journal</p>
-            <h1 className="font-display mt-3 text-[28px] font-light leading-[1.2]">{limit ? "The rest opens when you join Scrumptious Confessions" : "Ten pages open with your 7 days free, and all 103 once you stay"}</h1>
-            <a href={MEMBER_URL} data-testid="join" onClick={() => count("sj_join_click")} className="mt-7 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-6 font-display text-[16px] font-medium text-[#070707]">{limit ? "See Scrumptious Confessions" : "Start my 7 days free"}</a>
+            <h1 className="font-display mt-3 text-[28px] font-light leading-[1.2]">{limit ? "The rest opens with Scrumptious Confessions, which is resting for now" : "The Journal opens with Scrumptious Confessions, which is resting for now"}</h1>
+            <a href={MEMBER_URL} data-testid="join" onClick={() => count("sj_join_click")} className="mt-7 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-6 font-display text-[16px] font-medium text-[#070707]">Join the waitlist</a>
             {limit > 0 && <button type="button" onClick={() => open(limit - 1)} className="mt-4 inline-flex min-h-[48px] items-center text-[15px] text-[#DDC98E] underline underline-offset-4">Back to the last page</button>}
           </div>
           <p className="mt-6 text-center text-[13px] text-[#8f877a]">{UI.privacy}</p>

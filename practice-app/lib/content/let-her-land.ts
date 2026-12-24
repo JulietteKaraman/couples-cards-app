@@ -40,10 +40,10 @@ export function lhlOfferOn(now: Date = new Date()) { return now < new Date(LHL_O
 export const DOOR_URL = lhlOfferOn() ? DOOR_URL_OFFER : DOOR_URL_FULL;
 export const DIR = "/let-her-land";
 // Second door, 15 Nov 2026 (Juliette: "best upsell is scrumptious confessions... a taster of that in the app").
-// 20 Nov 2026: Confessions is open (£111/month, 7 days free), so the door goes to the membership page.
-export const CONFESSIONS_URL = "https://feelfullyyou.com/scrumptious-confessions-membership";
-// 24 Nov 2026: while Kate's bundle runs, the button goes straight to checkout with the £55-a-month code.
-export const CONFESSIONS_LHL_URL = "https://app.feelfullyyou.com/api/confessions/checkout?code=LETHERLAND";
+// 24 Dec 2026 (Juliette: "Pause, members stay"): Confessions is closed to new sign-ups, so the door goes to the waitlist.
+export const CONFESSIONS_URL = "https://feelfullyyou.com/confessions-waitlist";
+// 24 Dec 2026: same waitlist while the pause lasts (was checkout with the LETHERLAND code).
+export const CONFESSIONS_LHL_URL = "https://feelfullyyou.com/confessions-waitlist";
 // 20 Nov 2026 (Juliette): the Scrumptiousness Journal is part of Let Her Land, the whole journal, worth £27.
 // Opening it from Let Her Land keeps it open on that phone for good, no end date (Juliette, 14 Dec 2026).
 export const SJ_URL = "/practice/scrumptiousness-journal?from=let-her-land";
@@ -168,7 +168,7 @@ export const COPY = {
   confTitle: "Scrumptious Confessions",
   confLine: "People tell me they could listen to my voice for hours. So I built an app where you can.",
   confListen: "Listen to a taste",
-  confButton: "Start my 7 days free →",
+  confButton: "Join the waitlist →",
   confKeep: "Try it for 7 days and my Holiday Survival Kit (worth £17) is yours to keep, even if you stop.",
   // 24 Nov 2026 (Juliette, yes): Kate's women get £55 a month instead of £111, for good, if they join by 12 Dec.
   confPrice: "Because you're one of Kate's Already Her women: 7 days free, then £55 a month instead of £111, for as long as you stay. Join by 12 December. Stop before day 8 and you pay nothing.",

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { isAdmin } from "@/lib/drops-server";
 
 // GET /api/confessions/checkout: the "Start my 7 days free" button (Juliette, 19 Nov 2026:
 // "they put their card in now; nothing is charged, and nothing opens, until Monday").
@@ -10,6 +12,38 @@ const PAYMENT_LINK = "plink_1UcVo0CCw18geY15ifq2MyD0";
 const FIRST_CHARGE = Date.UTC(2026, 10, 30, 0, 0, 0) / 1000; // Mon 30 Nov 2026 00:00 UK (GMT)
 const SALES = "https://feelfullyyou.com/scrumptious-confessions-membership";
 const APP = "https://app.feelfullyyou.com/practice/scrumptious-confessions";
+
+// 24 Dec 2026 (Juliette: "Pause, members stay"): Scrumptious Confessions is closed to NEW sign-ups.
+// Only an admin, or someone who is or has been a member (any user_decks row for the deck, even an ended one),
+// can still reach Stripe here. Everyone else is sent to the waitlist before any Stripe call.
+// This route is a plain GET link with no sign-in header, so the only identity it has is the ?email= the
+// app adds for a signed-in user. That is a soft gate, not a hard one: it keeps new sign-ups out, it does not
+// stop someone who types a real member's address. Fails closed: any lookup error sends to the waitlist.
+// To reopen: set PAUSED to false (or revert this commit).
+const PAUSED = true;
+const WAITLIST = "https://feelfullyyou.com/confessions-waitlist";
+
+async function mayCheckout(email: string): Promise<boolean> {
+  if (!email) return false;
+  if (isAdmin(email)) return true;
+  try {
+    const want = email.toLowerCase();
+    let userId: string | undefined;
+    for (let page = 1; ; page++) {
+      const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage: 200 });
+      if (error) throw new Error(error.message);
+      userId = data.users.find((u) => u.email?.toLowerCase() === want)?.id;
+      if (userId || data.users.length < 200) break;
+    }
+    if (!userId) return false;
+    const { data, error } = await supabaseAdmin.from("user_decks").select("deck_type").eq("user_id", userId).eq("deck_type", "scrumptious-confessions").limit(1);
+    if (error) throw new Error(error.message);
+    return (data || []).length > 0;
+  } catch (e) {
+    console.error("confessions checkout member check:", (e as Error).message);
+    return false;
+  }
+}
 
 let priceCache: string | null = null;
 
@@ -86,6 +120,10 @@ async function collectiveCoupon(stripe: Stripe, price: string): Promise<string |
 }
 
 export async function GET(req: Request) {
+  if (PAUSED) {
+    const who = (new URL(req.url).searchParams.get("email") || "").trim();
+    if (!(await mayCheckout(who))) return NextResponse.redirect(WAITLIST, 303);
+  }
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return NextResponse.redirect(SALES, 303);
   const stripe = new Stripe(key, { apiVersion: "2026-02-25.clover" });

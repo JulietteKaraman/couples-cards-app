@@ -167,7 +167,7 @@ export default function ConfessionsGift({ slug, freebie }: { slug: string; freeb
   );
 }
 
-const CHECKOUT = "https://app.feelfullyyou.com/api/confessions/checkout?code=SCRUMPTIOUS55";
+// 24 Dec 2026: the button goes to the waitlist while new sign-ups are paused (it was checkout?code=SCRUMPTIOUS55).
 const INSIDE = [
   "Monday: a confession in my voice",
   "Wednesday: a poem",
@@ -197,8 +197,8 @@ function Confessions({ slug, because }: { slug: string; because: string }) {
             Stop before your month is up and you pay nothing.
           </p>
         </div>
-        <a href={`${CHECKOUT}&from=${encodeURIComponent(slug)}`} className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] font-display text-[17px] font-medium text-[#1a1814]">
-          Start my free month →
+        <a href="https://feelfullyyou.com/confessions-waitlist" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] font-display text-[17px] font-medium text-[#1a1814]">
+          Join the Confessions waitlist →
         </a>
       </div>
     </section>

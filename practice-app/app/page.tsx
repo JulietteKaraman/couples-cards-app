@@ -277,12 +277,12 @@ function LibraryContent() {
                 />
               ) : (
                 <Tile
-                  href="https://feelfullyyou.com/scrumptious-confessions-membership"
+                  href="https://feelfullyyou.com/confessions-waitlist"
                   external
                   title="Holiday Survival Kit"
                   subtitle="Cards for the season: the drive there, the table, who isn't here."
                   heroImage="/offers/holiday-survival-kit.png"
-                  note="Yours to keep when you try Scrumptious Confessions free for 7 days"
+                  note="Resting for now · join the waitlist"
                   onClick={() => trackInterest("scrumptious-confessions", user?.email)}
                 />
               )}
@@ -471,12 +471,12 @@ function LibraryContent() {
           <>
             <SectionHead eyebrow="When you want more" title="Scrumptious Confessions" />
             <Tile
-              href="https://feelfullyyou.com/scrumptious-confessions-membership"
+              href="https://feelfullyyou.com/confessions-waitlist"
               external
               title="Scrumptious Confessions"
               subtitle="Every Monday, a confession in my voice. Your questions answered, anonymously. Every month, a programme opens that is yours to keep."
               heroImage="/how-to-feel-like-a-woman/scrumptious-confessions.jpg"
-              note="For you, or the two of you together · your first 7 days are free"
+              note="Resting for now · join the waitlist"
               onClick={() => trackInterest("scrumptious-confessions", user?.email)}
             />
           </>
