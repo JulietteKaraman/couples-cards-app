@@ -30,6 +30,12 @@ const KIT_BASE = "https://api.kit.com/v4";
 // app but have bought nothing" a segment Juliette can actually mail.
 const APP_SIGNUP_TAG_ID = 22701818;
 
+// Yes, Maybe, Not Today (24 Dec 2026, specs/yes-maybe-not-today.md R3).
+// TODO (needs Juliette's yes): the Kit tag for this practice has NOT been created. 0 is the placeholder.
+// While it is 0, the person is still created in Kit and gets the plain "app signup" tag (below), so nobody
+// is lost; put the real tag id here once she says yes, and nothing else needs to change.
+const YMNT_KIT_TAG_ID = 0;
+
 // The free practices ask for a first name and email before they open
 // (FreeEmailGate, 1 Nov 2026). Same tags and welcome sequences as the website
 // forms for these freebies, so both doors land in one place. Only these two
@@ -53,6 +59,8 @@ const FREEBIES: Record<string, { tagId: number; sequenceId: number; viaAutomatio
   "the-fruit": { tagId: 26235735, sequenceId: 2949146, viaAutomation: true },
   // Reclaim You summit gift page (10 Dec 2026): tag only, no sequence yet.
   "reclaim-you": { tagId: 27196945, sequenceId: 0, viaAutomation: true },
+  // Yes, Maybe, Not Today: tag only, no sequence until the emails are loaded (after her yes).
+  "yes-maybe-not-today": { tagId: YMNT_KIT_TAG_ID, sequenceId: 0, viaAutomation: true },
 };
 
 export async function POST(req: Request) {
@@ -107,7 +115,9 @@ export async function POST(req: Request) {
       ? FREEBIES[freebie] ?? (freebie.startsWith("gift-") ? { tagId: giftFor(freebie.slice(5)).tagId, sequenceId: 0, viaAutomation: true } : undefined)
       : undefined;
 
-    const tagRes = await fetch(`${KIT_BASE}/tags/${free ? free.tagId : APP_SIGNUP_TAG_ID}/subscribers`, {
+    // A freebie whose tag is still the 0 placeholder falls back to the plain app signup tag.
+    const tagId = free && free.tagId > 0 ? free.tagId : APP_SIGNUP_TAG_ID;
+    const tagRes = await fetch(`${KIT_BASE}/tags/${tagId}/subscribers`, {
       method: "POST",
       headers,
       body: JSON.stringify({ email_address: emailAddress }),

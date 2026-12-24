@@ -453,6 +453,14 @@ function LibraryContent() {
             heroImage="/quiet-isnt-yes/hero.jpg"
             note="Free · for men"
           />
+          {/* Yes, Maybe, Not Today (24 Dec 2026, specs/yes-maybe-not-today.md R19). Image is the existing Touch Map tile; swap it for her own pick. */}
+          <Tile
+            href="/practice/yes-maybe-not-today"
+            title="Yes, Maybe, Not Today"
+            subtitle="Mark what you want, what you might, and what is not for today. About 15 minutes, then compare with your partner."
+            heroImage="/touch-map/tile.jpg"
+            note="Free practice"
+          />
         </div>
 
         {!hasAny && programmesBlock}

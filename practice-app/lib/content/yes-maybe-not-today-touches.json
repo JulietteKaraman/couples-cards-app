@@ -1,0 +1,91 @@
+{
+  "sections": [
+    {
+      "id": "arrives",
+      "name": "How touch arrives",
+      "touches": [
+        { "id": "arrive-kettle", "text": "A hug from behind while you're at the kettle" },
+        { "id": "arrive-cheek", "text": "A hand on your cheek you can see coming" },
+        { "id": "arrive-hold", "text": "Being asked, \"Can I hold you?\"" },
+        { "id": "arrive-hallway", "text": "A brush past you in the hallway" },
+        { "id": "arrive-neck-phone", "text": "A kiss on the neck while you're on the phone" },
+        { "id": "arrive-hip-bed", "text": "Being pulled in by the hip in bed" }
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Where on my body",
+      "touches": [
+        { "id": "body-scalp", "text": "Scalp and hair" },
+        { "id": "body-face", "text": "Face and lips" },
+        { "id": "body-neck", "text": "Neck" },
+        { "id": "body-back", "text": "Back and shoulders" },
+        { "id": "body-breasts", "text": "Breasts and chest" },
+        { "id": "body-thighs", "text": "Inner thighs" },
+        { "id": "body-bottom", "text": "Bottom" },
+        { "id": "body-feet", "text": "Feet" }
+      ]
+    },
+    {
+      "id": "kinds",
+      "name": "Kinds of touch",
+      "touches": [
+        { "id": "kind-massage", "text": "Massage" },
+        { "id": "kind-kissing", "text": "Kissing" },
+        { "id": "kind-biting", "text": "Biting" },
+        { "id": "kind-scratching", "text": "Scratching" },
+        { "id": "kind-hair", "text": "Grabbing and pulling hair" },
+        { "id": "kind-spanking", "text": "Spanking" },
+        { "id": "kind-tickling", "text": "Tickling" }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Energy and anticipation",
+      "touches": [
+        { "id": "energy-hover", "text": "A hand hovering just above your skin" },
+        { "id": "energy-gaze", "text": "Eye gazing" },
+        { "id": "energy-breath", "text": "Breathing together" },
+        { "id": "energy-tease", "text": "Teasing, being made to wait" }
+      ]
+    },
+    {
+      "id": "sensual",
+      "name": "Sensual",
+      "touches": [
+        { "id": "sens-oil", "text": "Massage oil and candlelight" },
+        { "id": "sens-temp", "text": "Warm and cold on the skin" },
+        { "id": "sens-feathers", "text": "Feathers, fur or silk" },
+        { "id": "sens-food", "text": "Food play" },
+        { "id": "sens-bath", "text": "Bathing together" }
+      ]
+    },
+    {
+      "id": "direct",
+      "name": "Direct",
+      "touches": [
+        { "id": "direct-hands", "text": "Hands on genitals" },
+        { "id": "direct-oral", "text": "Oral sex" },
+        { "id": "direct-penetration", "text": "Penetration" },
+        { "id": "direct-toys", "text": "Toys" },
+        { "id": "direct-watching", "text": "Watching each other" }
+      ]
+    },
+    {
+      "id": "kinky",
+      "name": "Kinky",
+      "touches": [
+        { "id": "kinky-charge", "text": "Being in charge" },
+        { "id": "kinky-handover", "text": "Handing over control" },
+        { "id": "kinky-talk", "text": "Dirty talk" },
+        { "id": "kinky-praise", "text": "Praise" },
+        { "id": "kinky-denial", "text": "Orgasm control and denial" },
+        { "id": "kinky-roleplay", "text": "Roleplay" },
+        { "id": "kinky-blindfold", "text": "Blindfold" },
+        { "id": "kinky-restraints", "text": "Restraints or rope" },
+        { "id": "kinky-wax", "text": "Hot wax" },
+        { "id": "kinky-flogged", "text": "Being flogged or paddled" }
+      ]
+    }
+  ]
+}
