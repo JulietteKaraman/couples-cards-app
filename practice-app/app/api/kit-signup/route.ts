@@ -31,10 +31,9 @@ const KIT_BASE = "https://api.kit.com/v4";
 const APP_SIGNUP_TAG_ID = 22701818;
 
 // Yes, Maybe, Not Today (24 Dec 2026, specs/yes-maybe-not-today.md R3).
-// TODO (needs Juliette's yes): the Kit tag for this practice has NOT been created. 0 is the placeholder.
-// While it is 0, the person is still created in Kit and gets the plain "app signup" tag (below), so nobody
-// is lost; put the real tag id here once she says yes, and nothing else needs to change.
-const YMNT_KIT_TAG_ID = 0;
+// Kit tag "Yes, Maybe, Not Today (free)", created 24 Dec 2026 on Juliette's yes. Only first name and email
+// go to Kit; answers never do.
+const YMNT_KIT_TAG_ID = 27817129;
 
 // The free practices ask for a first name and email before they open
 // (FreeEmailGate, 1 Nov 2026). Same tags and welcome sequences as the website
@@ -59,8 +58,9 @@ const FREEBIES: Record<string, { tagId: number; sequenceId: number; viaAutomatio
   "the-fruit": { tagId: 26235735, sequenceId: 2949146, viaAutomation: true },
   // Reclaim You summit gift page (10 Dec 2026): tag only, no sequence yet.
   "reclaim-you": { tagId: 27196945, sequenceId: 0, viaAutomation: true },
-  // Yes, Maybe, Not Today: tag only, no sequence until the emails are loaded (after her yes).
-  "yes-maybe-not-today": { tagId: YMNT_KIT_TAG_ID, sequenceId: 0, viaAutomation: true },
+  // Yes, Maybe, Not Today (24 Dec 2026): own tag, added straight to its own welcome sequence
+  // "Yes, Maybe, Not Today (free): welcome" (3028702).
+  "yes-maybe-not-today": { tagId: YMNT_KIT_TAG_ID, sequenceId: 3028702 },
 };
 
 export async function POST(req: Request) {

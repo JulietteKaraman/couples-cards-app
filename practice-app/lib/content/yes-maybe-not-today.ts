@@ -6,7 +6,7 @@
 import touchData from "./yes-maybe-not-today-touches.json";
 
 // ---- Kit ------------------------------------------------------------------------------
-// TODO (Juliette's yes needed, spec R3): the Kit tag for this practice does not exist yet.
+// Kit tag 27817129 and sequence 3028702 (24 Dec 2026), wired in app/api/kit-signup/route.ts.
 // Nothing has been created in Kit. The real id goes in app/api/kit-signup/route.ts
 // (YMNT_KIT_TAG_ID) once she says yes; until then sign-ups only get the plain "app signup" tag.
 export const YMNT_FREEBIE = "yes-maybe-not-today" as const;
