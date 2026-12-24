@@ -456,8 +456,8 @@ function LibraryContent() {
           {/* Yes, Maybe, Not Today (24 Dec 2026, specs/yes-maybe-not-today.md R19). Image is the existing Touch Map tile; swap it for her own pick. */}
           <Tile
             href="/practice/yes-maybe-not-today"
-            title="Yes, Maybe, Not Today"
-            subtitle="Mark what you want, what you might, and what is not for today. About 15 minutes, then compare with your partner."
+            title="You May, You May Not"
+            subtitle="Know your yes and your no, touch by touch, for giving and receiving. About 15 minutes, free."
             heroImage="/touch-map/tile.jpg"
             note="Free practice"
           />

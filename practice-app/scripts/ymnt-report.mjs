@@ -94,7 +94,7 @@ const SPLITS = [
 ];
 const iamCounts = ["woman", "man", "non-binary"].map((w) => `${w}: ${rows.filter((r) => r.event === "ymnt_open" || r.event === "ymnt_done").filter((r) => r.iam === w).length}`);
 
-let md = `# Yes, Maybe, Not Today: ${month}\n\n`;
+let md = `# You May, You May Not: ${month}\n\n`;
 md += `Anonymous counts only. No names, no emails.\n\n`;
 md += `## The month\n\n| | |\n|---|---|\n`;
 md += `| Opened | ${n("ymnt_open")} |\n| Finished | ${n("ymnt_done")} |\n| Shared with a partner | ${n("ymnt_shared")} |\n| Comparisons seen | ${n("ymnt_compare_done")} |\n| 31 Touch Points clicks (couples) | ${n("ymnt_buy_click")} |\n| One Touch clicks (on their own) | ${n("ymnt_buy_one_touch")} |\n\n`;
@@ -102,7 +102,7 @@ md += `Where an "I am" answer was given (opens and finishes): ${iamCounts.join("
 for (const [label, f] of SPLITS) {
   const t = tally(f);
   md += `## ${label}\n\n`;
-  for (const [colour, name] of [["blue", "Want to try"], ["black", "Definitely not"]]) {
+  for (const [colour, name] of [["blue", "I'd like to try"], ["black", "You may not"]]) {
     for (const side of ["giving", "receiving"]) {
       md += `### ${name}, ${side}: top ten\n\n${list(top(t, side, colour))}\n\n`;
     }

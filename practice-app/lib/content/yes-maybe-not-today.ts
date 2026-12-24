@@ -35,15 +35,15 @@ export type Colour = "green" | "orange" | "red" | "blue" | "black";
 export type Side = "giving" | "receiving";
 
 export const COLOURS: { id: Colour; name: string; label: string; hex: string; ink: string }[] = [
-  { id: "green", name: "Green", label: "Yes, please", hex: "#3F9B63", ink: "#06150c" },
-  { id: "orange", name: "Orange", label: "Maybe. Ask me first", hex: "#E58A2B", ink: "#1f1200" },
+  { id: "green", name: "Green", label: "You may", hex: "#3F9B63", ink: "#06150c" },
+  { id: "orange", name: "Orange", label: "Ask me first", hex: "#E58A2B", ink: "#1f1200" },
   { id: "red", name: "Red", label: "Not today", hex: "#D1432F", ink: "#ffffff" },
-  { id: "blue", name: "Blue", label: "Want to try", hex: "#D8DFE1", ink: "#0d1a1c" },
-  { id: "black", name: "Black", label: "Definitely not", hex: "#000000", ink: "#ffffff" },
+  { id: "blue", name: "Blue", label: "I'd like to try", hex: "#D8DFE1", ink: "#0d1a1c" },
+  { id: "black", name: "Black", label: "You may not", hex: "#000000", ink: "#ffffff" },
 ];
 export const COLOUR_BY_ID = Object.fromEntries(COLOURS.map((c) => [c.id, c])) as Record<Colour, (typeof COLOURS)[number]>;
 export const BLACK_NOTE = "a limit, always, until I say otherwise";
-export const RED_VS_BLACK = "Red is today. Definitely not is always.";
+export const RED_VS_BLACK = "Not today is about today. You may not is always.";
 
 // ---- The touches (R7) -----------------------------------------------------------------
 export type Touch = { id: string; text: string };
@@ -59,7 +59,16 @@ export type Answers = Record<string, Partial<Record<Side, Colour>>>;
 
 // ---- Words ----------------------------------------------------------------------------
 export const COPY = {
-  title: "Yes, Maybe, Not Today",
+  title: "You May, You May Not",
+  tagline: "Know your yes and your no in 15 minutes, so they stop having to guess.",
+  // What "you may" means, from her book (Where Did the Touch Go?, "Two words" and "Nobody asked me"). Never invent to it.
+  youMayTitle: "What \"you may\" means",
+  youMay: [
+    "Before Alex touches me, I say two words: \"You may.\" Every single time, years in, with a man I trust completely.",
+    "A surprise leaves your body no time to agree. The hand arrives first, your yes arrives second, and the flinch happens in between.",
+    "When your yes comes first, your body collects one more piece of evidence that being reached for can end in being met. That is how a nervous system changes its mind.",
+    "This list is where you find your own you may, and your own you may not.",
+  ],
   what: "Mark how each touch feels today, for giving and for receiving. About 15 minutes, and everything you mark is saved on this phone.",
   today: "For today: your answers can change, and that's the point",
   glimpseBefore: "This is a glimpse of what ",
@@ -99,11 +108,11 @@ export type Iam = (typeof IAM)[number]["id"];
 // ---- Map groups (R12) -----------------------------------------------------------------
 export const MAP_ORDER: Colour[] = ["green", "blue", "orange", "red", "black"];
 export const MAP_HEADING: Record<Colour, string> = {
-  green: "Yes, please",
-  blue: "Want to try",
-  orange: "Maybe. Ask me first",
+  green: "You may",
+  blue: "I'd like to try",
+  orange: "Ask me first",
   red: "Not today",
-  black: "Definitely not",
+  black: "You may not",
 };
 
 export type MapRow = { touchId: string; text: string; sides: string };

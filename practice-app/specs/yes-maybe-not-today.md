@@ -1,4 +1,6 @@
-# Yes, Maybe, Not Today — Spec
+# You May, You May Not (was "Yes, Maybe, Not Today") — Spec
+
+Renamed 24 Dec 2026 (Juliette). Colour labels now: Green "You may" · Orange "Ask me first" · Red "Not today" · Blue "I'd like to try" · Black "You may not". The first screen teaches what "you may" means, from her book. Short link /practice/you-may. Keyword MAY.
 
 ## Objective
 A free practice inside Juliette's Feel Fully You app (app.feelfullyyou.com) where anyone, women and men, single or partnered, marks how they feel about specific touches today, for giving and for receiving, using Juliette's colour key. It gives them a first real feel for the app, shows them their own map in about 15 minutes, lets partners compare by link, and leads to one paid next step: 31 Touch Points (£27), with The Touch Map (feelfullyyou.com/touch-map) named throughout as the step after that. It is Juliette's own work (Touch Map colours, Touch Languages, TOUCH), inspired by but not copied from a third-party likes-and-limits sheet.

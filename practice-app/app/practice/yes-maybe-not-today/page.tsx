@@ -56,7 +56,7 @@ function load(key: string, sig?: string): Store {
 const serifCls = "font-display font-light";
 const card = "rounded-[24px] border border-[#DDC98E]/20 bg-[linear-gradient(160deg,#1f1c17_0%,#171512_100%)] p-5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)]";
 const eyebrow = "text-[11px] font-medium uppercase tracking-[0.22em] text-[#DDC98E]";
-const SHORT: Record<Colour, string> = { green: "Yes", orange: "Maybe", red: "Not today", blue: "Try", black: "No" };
+const SHORT: Record<Colour, string> = { green: "You may", orange: "Ask first", red: "Not today", blue: "Try", black: "May not" };
 const gold = "text-[#DDC98E]";
 const btnPrimary = "inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-6 text-[16px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]";
 const btnQuiet = "inline-flex min-h-[48px] w-full items-center justify-center rounded-full border-[1.5px] border-[#DDC98E]/60 px-6 text-[15px] text-[#DDC98E] transition hover:border-[#DDC98E]";
@@ -92,11 +92,11 @@ function KeyBlock({ compact = false }: { compact?: boolean }) {
       {!compact ? (
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <div className="rounded-2xl border border-[#D1432F]/40 px-3 py-3">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e98a7b]">Red</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e98a7b]">Not today</p>
             <p className="mt-1 text-[14px] leading-snug text-[#e6dfd1]">is about today.</p>
           </div>
           <div className="rounded-2xl border border-[#8f877a]/60 px-3 py-3">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#cfc8bb]">Definitely not</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#cfc8bb]">You may not</p>
             <p className="mt-1 text-[14px] leading-snug text-[#e6dfd1]">is always.</p>
           </div>
         </div>
@@ -120,7 +120,8 @@ function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,7,0)_35%,rgba(7,7,7,0.92)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 p-5">
         <p className={eyebrow}>Free · about 15 minutes</p>
-        <h1 className="mt-2 font-display text-[40px] font-light leading-[1.05] text-[#fefcfa] [text-wrap:balance]">Yes, Maybe, Not Today</h1>
+        <h1 className="mt-2 font-display text-[40px] font-light leading-[1.05] text-[#fefcfa] [text-wrap:balance]">{COPY.title}</h1>
+        <p className="mt-2 text-[15px] leading-snug text-[#f1ece2]/90">{COPY.tagline}</p>
         <div className="mt-3 flex gap-1.5" aria-hidden="true">
           {COLOURS.map((c) => (
             <span key={c.id} className="h-2 w-8 rounded-full" style={{ background: c.hex, border: c.id === "black" ? "1px solid #8f877a" : "none" }} />
@@ -500,7 +501,7 @@ function Practice() {
   const makeUrl = (kind: "share" | "back") => `${window.location.origin}${window.location.pathname}${makeHash(storeRef.current.a, kind)}`;
   const shareNative = async (url: string) => {
     try {
-      await navigator.share({ title: "Yes, Maybe, Not Today", text: "My list. Fill in yours, and we will see where we meet.", url });
+      await navigator.share({ title: COPY.title, text: "My list. Fill in yours, and we will see where we meet.", url });
     } catch { /* closed */ }
   };
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
@@ -542,6 +543,14 @@ function Practice() {
     return (
       <div>
         {notes}
+        <section className="mt-6 rounded-[24px] border border-[#DDC98E]/40 bg-[#0D3535]/50 p-5">
+          <p className={eyebrow}>{COPY.youMayTitle}</p>
+          <div className="mt-3 space-y-3">
+            {COPY.youMay.map((line, i) => (
+              <p key={i} className={i === 0 ? `${serifCls} text-[21px] leading-snug text-[#fefcfa]` : "text-[16px] leading-relaxed text-[#e6dfd1]"}>{line}</p>
+            ))}
+          </div>
+        </section>
         <p className="mt-6 text-[17px] leading-relaxed text-[#cfc8bb]">{COPY.what}</p>
         <p className={`${serifCls} mt-5 border-l-2 border-[#DDC98E] pl-4 text-[23px] leading-snug text-[#fefcfa]`}>{COPY.today}</p>
         <p className="mt-4 text-[16px] leading-relaxed text-[#e6dfd1]">
@@ -626,7 +635,7 @@ function Practice() {
         <div className="mt-8 grid gap-3">
           {lastSection ? (
             <button type="button" onClick={partner ? seeCompare : seeMap} className={btnPrimary}>
-              {partner ? "I've finished. Show us" : "See my map"}
+              {partner ? "I've finished. Show us" : "See my You May list"}
             </button>
           ) : (
             <button type="button" onClick={() => go("list", sec + 1)} className={btnPrimary}>Next: {SECTIONS[sec + 1].name}</button>
@@ -634,7 +643,7 @@ function Practice() {
           {sec > 0 ? <button type="button" onClick={() => go("list", sec - 1)} className={btnQuiet}>Back</button> : null}
           {!lastSection ? (
             <button type="button" onClick={partner ? seeCompare : seeMap} className="min-h-[44px] text-[14px] text-[#DDC98E] underline underline-offset-4">
-              {partner ? "I've finished. Show us" : "See my map now"}
+              {partner ? "I've finished. Show us" : "See my list now"}
             </button>
           ) : null}
         </div>
@@ -651,7 +660,7 @@ function Practice() {
         {notes}
         <TodayLine />
         <KeyBlock />
-        <h2 className={`${serifCls} mt-8 text-[36px] leading-tight text-[#fefcfa]`}>Your map</h2>
+        <h2 className={`${serifCls} mt-8 text-[36px] leading-tight text-[#fefcfa]`}>Your You May list</h2>
         {!any ? <p className="mt-3 text-[15px] text-[#a79f90]">Nothing marked yet. A touch you leave blank is not a no.</p> : null}
         {MAP_ORDER.map((c) =>
           groups[c].length ? (
@@ -729,7 +738,7 @@ function Practice() {
             <button type="button" onClick={() => go("list", 0)} className={btnQuiet}>Change my answers</button>
           </>
         ) : (
-          <button type="button" onClick={() => go("map")} className={btnQuiet}>Back to my map</button>
+          <button type="button" onClick={() => go("map")} className={btnQuiet}>Back to my list</button>
         )}
       </div>
       {partner && backUrl ? (
