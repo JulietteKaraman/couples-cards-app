@@ -79,7 +79,7 @@ export default function ConfessionsGift({ slug, freebie }: { slug: string; freeb
         {/* 10 Dec (Juliette): "it needs to show as Scrumptious Confessions, and Touch Base is a part of this". */}
         <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">{gift.kicker}</p>
         <h1 className="mt-3 font-display text-[42px] font-light leading-[1.05]">Scrumptious Confessions</h1>
-        <p className="mt-4 text-lg text-[#a79f90]">Your first month free. Then £55 a month instead of £111, for as long as you stay.</p>
+        <p className="mt-4 text-lg text-[#a79f90]">Scrumptious Confessions is resting for now. Join the waitlist and I&rsquo;ll write to you when it opens.</p>
 
         <Confessions slug={slug} because={gift.because} />
 
@@ -191,10 +191,9 @@ function Confessions({ slug, because }: { slug: string; because: string }) {
           ))}
         </ul>
         <div className="mt-6 rounded-[18px] bg-[#0D3535] px-4 py-4">
-          <p className="font-display text-[20px] leading-snug text-[#EEDE80]">Your first month free.</p>
+          <p className="font-display text-[20px] leading-snug text-[#EEDE80]">It&rsquo;s resting for now.</p>
           <p className="mt-1.5 leading-relaxed text-[#f1ece2]/90">
-            Then £55 a month instead of £111, for as long as you stay, {because}.
-            Stop before your month is up and you pay nothing.
+            Join the waitlist and I&rsquo;ll write to you when it opens.
           </p>
         </div>
         <a href="https://feelfullyyou.com/confessions-waitlist" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] font-display text-[17px] font-medium text-[#1a1814]">

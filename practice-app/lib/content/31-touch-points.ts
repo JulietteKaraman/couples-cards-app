@@ -1639,9 +1639,9 @@ export const thirtyOneTouchPoints: PracticeCollection = {
         },
         {
           kind: "bigLink",
-          text: "Scrumptious Confessions, 7 days free",
-          subtext: "Then \u00a3111 a month, and your price stays locked for as long as you are a member. For you, or the two of you together.",
-          href: "https://feelfullyyou.com/scrumptious-confessions",
+          text: "Scrumptious Confessions, join the waitlist",
+          subtext: "It's resting for now: join the waitlist and I'll write to you when it opens.",
+          href: "https://feelfullyyou.com/confessions-waitlist",
         },
         { kind: "quote", text: "Or go deeper into your own body" },
         {
