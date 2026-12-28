@@ -19,9 +19,10 @@ import type { ContentBlock } from "@/lib/content/blocks";
 // The written parts deepen the recording, they never repeat it word for word.
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["italic", "normal"] });
-// 21 Dec 2026, Juliette: one offer at the end of the strawberry, The Steer. The Trace is offered on
-// The Steer's thank-you page, and 31 Touch Points is the add-on at The Steer checkout.
-const STEER = "https://feelfullyyou.com/steer";
+// 29 Dec 2026, Juliette: the end offer is now 31 Touch Points (TOUCH-SWITCH-TO-31-DRAFTS-29dec2026.md, sections 1 and 4).
+// Singles go to One Touch. The Steer is no longer offered here.
+const THIRTY_ONE = "https://feelfullyyou.com/31-touch-points";
+const ONE_TOUCH = "https://feelfullyyou.com/one-touch";
 
 const before: ContentBlock[] = [
   {
@@ -112,7 +113,7 @@ export default function TasteThirtyOneTouchPoints() {
         <p className="mt-7 text-[11px] uppercase tracking-[0.18em] text-[#DDC98E]">Free · about three minutes · for two</p>
         <h1 className="mt-2 font-display text-3xl font-light leading-tight sm:text-4xl">A free taste of 31 Touch Points</h1>
         <p className="mt-3 text-[17px] leading-relaxed text-[#cfc8bb]">
-          31 Touch Points is a month of small touch dates for two, on your phone. This is the first one, free. It&rsquo;s called The Fruit.
+          31 Touch Points is a month of small touch dates for two, on your phone. This is a free taste, called The Fruit: one strawberry, about three minutes. It&rsquo;s a free extra on top of the 31 days, not the start of them.
         </p>
         <p className="mt-3 text-[17px] font-medium leading-relaxed text-[#f1ece2]">
           He leads. She receives. I&rsquo;ll talk you both through it.
@@ -141,7 +142,7 @@ export default function TasteThirtyOneTouchPoints() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[15px] leading-relaxed text-[#cfc8bb]">It sounds simple, and for a lot of couples it&rsquo;s the first time in years.</p>
+          <p className="mt-5 text-[15px] leading-relaxed text-[#cfc8bb]">It sounds simple. Most of us were never taught to do it.</p>
         </div>
 
         <Blocks blocks={afterB} dark />
@@ -217,21 +218,23 @@ export default function TasteThirtyOneTouchPoints() {
         </div>
 
         {/* 2 Dec 2026, Juliette: "it should look more like Confessions... really beautiful". Photo cards, serif headline, gold ticks. */}
-        {/* 2 Dec 2026, Juliette: "Yes, Steer first". The Facebook beard reel is about telling him what to do, so the first door matches it. */}
+        {/* 29 Dec 2026, Juliette: one door at the end, 31 Touch Points. On your own, One Touch. */}
         <div className="relative mt-12 overflow-hidden rounded-3xl border border-[rgba(221,201,142,0.55)]">
           <Image src="/touch-map/taster-neck-kiss-poster.jpg" alt="Alex kissing Juliette's neck, his beard against her skin" fill sizes="(max-width: 640px) 100vw, 640px" className="object-cover" style={{ objectPosition: "50% 38%" }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.2)] via-[rgba(7,7,7,0.62)] to-[rgba(7,7,7,0.94)]" />
           <div className="relative flex min-h-[520px] flex-col justify-end p-7 text-left">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Next, tell him what you like</p>
-            <h2 className={`${serif.className} mt-3 text-[44px] font-medium leading-[1.02] text-[#f1ece2]`}>Say it in <em className="text-[#DDC98E]">tiny words.</em></h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">Further down. A tiny bit forward. Slower. Most of us were never taught to say it, so we lie there and hope. The Steer is two minutes, my voice, and the words.</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Next, for the two of you</p>
+            <h2 className={`${serif.className} mt-3 text-[44px] font-medium leading-[1.02] text-[#f1ece2]`}>31 <em className="text-[#DDC98E]">Touch Points.</em></h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">31 Touch Points is one small Touch a day, about three minutes, clothes on. Most days I talk you both through it, so there&rsquo;s nothing to read off the screen while you&rsquo;re trying to feel something.</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#e6dfd1]">£27, one payment. Do at least 21 of the 31 days. If it does nothing for you, email me between day 31 and day 60 and I&rsquo;ll refund your £27.</p>
             <a
-              href={STEER}
-              onClick={() => count("taster_steer_click", 0)}
+              href={THIRTY_ONE}
+              onClick={() => count("taster_31tp_click", 0)}
               className="mt-7 inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-7 text-[17px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]"
             >
-              Get The Steer · £7
+              Get 31 Touch Points · £27
             </a>
+            <p className="mt-4 text-center text-[13px] text-[#cfc8bb]">On your own? The way in is <a href={ONE_TOUCH} className="underline underline-offset-2 text-[#DDC98E]">One Touch, £97</a>.</p>
           </div>
         </div>
         </FreeEmailGate>
