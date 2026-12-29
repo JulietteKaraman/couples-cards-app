@@ -762,7 +762,7 @@ export default function YesMaybeNotToday() {
           ← FFY app
         </a>
         <Hero />
-        <FreeEmailGate freebie={YMNT_FREEBIE}>
+        <FreeEmailGate freebie={YMNT_FREEBIE} skipFrom="form">
           <Practice />
         </FreeEmailGate>
       </div>
