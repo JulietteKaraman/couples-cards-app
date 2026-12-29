@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { WALL_SOURCES } from "@/lib/confessions-2am";
 
 // The questions wall (Juliette 20 Nov 2026: "all the questions of that week are shown to all the members,
 // and then I answer them"; questions show STRAIGHT AWAY, she hides or edits any at any time).
@@ -44,11 +45,18 @@ export async function loadWall() {
     else if (r.kind === "shared") shared.push({ id: r.id, confession_id: r.item_id, body: r.body, created_at: r.created_at });
     else if (r.kind === "answer") answers.push({ id: r.id, question_id: r.item_id, question: r.item_title, answer: r.body, created_at: r.created_at });
   }
-  // Only questions asked in the app: old Telegram posts were tests and never go on the wall.
+  // Questions asked in the app, and the ones from the 2am bank: old Telegram posts were tests and never go on the wall.
   const questions: WallQuestion[] = rows
-    .filter((r) => r.kind === "question" && r.source === "app")
+    .filter((r) => r.kind === "question" && WALL_SOURCES.includes(r.source))
     .map((r) => ({ id: r.id, body: r.body, created_at: r.created_at, metoo: metoo[r.id] || 0, answered: r.answered, hidden: hidden.has(r.id) }));
   return { questions, answers, shared };
+}
+
+/** How many questions wait for Juliette, for her morning brief. Numbers and a date only, never the words. */
+export async function waitingCount() {
+  const { questions } = await loadWall();
+  const open = questions.filter((q) => !q.hidden && !q.answered);
+  return { open: open.length, oldest: open.map((q) => q.created_at).sort()[0]?.slice(0, 10) ?? null };
 }
 
 /** What members see: every open question not hidden (most Me too first), this week's answers, and all answers. */

@@ -125,9 +125,9 @@ function Inner() {
             <div className="mt-3 space-y-3">
               {data.messages.filter((m) => keep(filter, m)).sort((a, b) => (data.wall?.[b.id]?.metoo || 0) - (data.wall?.[a.id]?.metoo || 0)).map((m) => (
                 <div key={m.id} className={`rounded-2xl border p-4 ${m.answered ? "border-[#DDC98E]/15 opacity-60" : "border-[#DDC98E]/30"}`}>
-                  <p className="text-[12px] text-[#a79f90]">{new Date(m.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · {KIND[m.kind] ?? m.kind} · {m.source === "telegram" ? "Telegram" : "App"}{m.kind === "love_next" || m.kind === "card" ? ` · ${m.item_title}` : ""}</p>
+                  <p className="text-[12px] text-[#a79f90]">{new Date(m.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · {KIND[m.kind] ?? m.kind} · {m.source === "telegram" ? "Telegram" : m.source === "2am" ? "2am bank" : "App"}{m.kind === "love_next" || m.kind === "card" ? ` · ${m.item_title}` : ""}</p>
                   <p className="mt-2 whitespace-pre-wrap text-[16px]">{m.body}</p>
-                  {m.kind === "question" && m.source === "app" && data.wall?.[m.id] ? (
+                  {m.kind === "question" && (m.source === "app" || m.source === "2am") && data.wall?.[m.id] ? (
                     <WallControls m={m} w={data.wall[m.id]} act={act} />
                   ) : m.kind === "confession" ? (
                     <ShareControls m={m} shared={data.shared?.[m.id] ?? null} act={act} />

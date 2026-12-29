@@ -763,7 +763,7 @@ type Door = "meditations" | "answers" | "women" | "men" | "touchmap" | "smut";
 // 20 Nov 2026, Juliette: "if I can't even find it, how the hell are they going to find it?" Menopause and
 // The Touch Map get doors of their own, not buried in a topic chip or at the bottom of Today.
 const DOORS: { id: Door; title: string; line: string; shelves: Shelf[]; topic?: string }[] = [
-  { id: "answers", title: "Your questions, answered", line: "Search, or start with five", shelves: ["answers"] },
+  { id: "answers", title: "Questions, answered", line: "Search, or start with five", shelves: ["answers"] },
   { id: "meditations", title: "Meditations", line: "A new one every Friday", shelves: ["meditations"] },
   // 23 Nov 2026 (Juliette): Menopause is no longer a door of its own; the welcome questions take each person to their part.
   // 23 Nov 2026 (Juliette): a For women door beside For men.
@@ -1003,13 +1003,9 @@ const normQ = (x: string) => x.toLowerCase().replace(/['\u2018\u2019`]/g, "").re
 const STOP = new Set("i me my we our you your he she him her it its a an the and or but to of in on for with is am are was do does did have has why how what when can cant dont not so that this just".split(" "));
 const keyWords = (x: string) => normQ(x).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 
-// From Juliette's 2am questions bank: real questions people typed (Quora, Mumsnet), each one already answered in the
-// library. Shown as what they are, never as members' questions (20 Nov 2026).
-const TWO_AM = [
-  "Why don't I feel anything during sex anymore?",
-  "Why do I flinch whenever my husband tries to touch me?",
-  "Why won't my wife let me touch her?",
-];
+// One line at the top of the wall, because some questions come from Juliette's 2am bank (lib/confessions-2am.ts)
+// and none carries a label (Juliette 29 Dec 2026).
+const WALL_LINE = "Real questions, from members and from what people type at 2am. I answer them every Thursday.";
 
 /* "Coming this month" on Today (Juliette 20 Nov 2026): the next 30 days on this member's own clock, plus the
    programme their next paid month opens. Titles only. Cards come every Tuesday and Saturday, so they're one line. */
@@ -1021,6 +1017,7 @@ function WallPeek({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="mt-6">
       <Eyebrow>This week&rsquo;s questions</Eyebrow>
+      <p className="mt-2 text-[14px] leading-relaxed text-[#a79f90]">{WALL_LINE}</p>
       <div className="mt-3 space-y-2">
         {qs.map((q) => <p key={q.id} className="rounded-2xl bg-[#D8DFE1] p-3 text-[15px] leading-snug text-[#0d3535]">{q.body}</p>)}
         {wall && qs.length === 0 && <p className="text-[15px] text-[#a79f90]">Nobody has asked yet this week. Be the first.</p>}
@@ -1034,7 +1031,6 @@ function WallPeek({ onOpen }: { onOpen: () => void }) {
 // Telegram is gone. Every member sees this week's questions here the moment they're sent, taps Me too
 // instead of asking the same thing again, and reads Juliette's answers on Thursday.
 function YourTurn() {
-  const { paid: libOpen } = useMembership();
   const [wall, setWall] = useState<WallData | null>(null);
   const [draft, setDraft] = useState("");
   const [openA, setOpenA] = useState<string | null>(null);
@@ -1116,6 +1112,7 @@ function YourTurn() {
 
       <div className="rounded-3xl border border-[#DDC98E]/40 p-5">
         <Eyebrow>This week&rsquo;s questions</Eyebrow>
+        <p className="mt-2 text-[14px] leading-relaxed text-[#a79f90]">{WALL_LINE}</p>
         {/* Juliette's opening line, from what her last group told her (20 Nov 2026). */}
         <p className="mt-3 text-[16px] leading-relaxed text-[#f1ece2]">My last group were surprised how hard it was to stay with their own body for fifteen minutes. Sensation isn&rsquo;t always pleasure. What&rsquo;s coming up for you?</p>
         <p className="mt-1 text-[13px] text-[#a79f90]">Juliette</p>
@@ -1128,14 +1125,6 @@ function YourTurn() {
               <button type="button" onClick={() => metoo(q)} aria-pressed={!!tapped[q.id]} className={`shrink-0 rounded-full border px-3 py-1.5 text-[13px] tabular-nums ${tapped[q.id] ? "border-[#0d3535] bg-[#0d3535] text-[#fefcfa]" : "border-[#0d3535] text-[#0d3535]"}`}>Me too · {q.metoo}</button>
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="rounded-3xl border border-[#D8DFE1]/40 p-5">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#D8DFE1]">The questions I&rsquo;m asked most in my DMs</p>
-        <p className="mt-2 text-[14px] text-[#a79f90]">I answer them, and many more, in the library. {libOpen ? "It\u2019s open for you now." : "It opens for you on day 8."}</p>
-        <div className="mt-3 space-y-2">
-          {TWO_AM.map((q) => <p key={q} className="rounded-2xl bg-[#D8DFE1]/15 p-3 text-[15px] leading-snug text-[#f1ece2]">{q}</p>)}
         </div>
       </div>
 
