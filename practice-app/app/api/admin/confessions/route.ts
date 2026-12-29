@@ -36,7 +36,7 @@ export async function GET(req: Request) {
     wall = Object.fromEntries(questions.map((q) => [q.id, { metoo: q.metoo, hidden: q.hidden, answer: answers.find((a) => a.question_id === q.id)?.answer ?? null }]));
     for (const s of all.shared) sharedMap[s.confession_id] = s.body;
   } catch {}
-  const { data: nightly } = await supabaseAdmin.from("confession_messages").select("body, created_at").eq("kind", "system").order("created_at", { ascending: false }).limit(1).maybeSingle();
+  const { data: nightly } = await supabaseAdmin.from("confession_messages").select("body, created_at").eq("kind", "system").eq("item_id", "nightly").order("created_at", { ascending: false }).limit(1).maybeSingle();
   return NextResponse.json({ items, totals, messages: messages || [], wall, shared: sharedMap, nightly: nightly || null });
 }
 

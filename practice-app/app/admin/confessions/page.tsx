@@ -169,16 +169,21 @@ function Inner() {
 function ThursdayReminder() {
   const [st, setSt] = useState<{ connected?: boolean; link?: string; error?: string } | null>(null);
   useEffect(() => {
-    authed("/api/admin/telegram-owner").then((r) => r.json()).then(setSt).catch(() => setSt({ error: "Couldn't check Telegram." }));
+    const check = () => { authed("/api/admin/telegram-owner").then((r) => r.json()).then(setSt).catch(() => setSt({ error: "Couldn't check Telegram." })); };
+    check();
+    // Coming back from Telegram: check again, so the page says "On" by itself.
+    const back = () => { if (document.visibilityState === "visible") check(); };
+    document.addEventListener("visibilitychange", back);
+    return () => document.removeEventListener("visibilitychange", back);
   }, []);
   if (!st) return null;
   return (
     <div className="mt-6 rounded-2xl border border-[#DDC98E]/40 p-4" data-testid="thursday-reminder">
-      <p className="text-[12px] uppercase tracking-[0.16em] text-[#a79f90]">Thursday reminder</p>
+      <p className="text-[12px] uppercase tracking-[0.16em] text-[#a79f90]">Your Telegram messages</p>
       {st.error ? <p className="mt-1 text-[15px] text-[#cfc8bb]">{st.error}</p>
-        : st.connected ? <p className="mt-1 text-[15px] text-[#cfc8bb]">On. Every Thursday morning Telegram sends you the questions waiting for your answers.</p>
+        : st.connected ? <p className="mt-1 text-[15px] text-[#cfc8bb]">On. Telegram messages you when a new question comes in, every Monday about the week&rsquo;s confession, and every Thursday with the questions waiting.</p>
         : <>
-            <p className="mt-1 text-[15px] text-[#cfc8bb]">Get the week&rsquo;s questions on Telegram every Thursday morning. Tap once, then press Start in Telegram.</p>
+            <p className="mt-1 text-[15px] text-[#cfc8bb]">Not connected yet. Tap the button, then press Start in Telegram. You&rsquo;re connected when the bot answers &ldquo;Done, you&rsquo;re connected&rdquo;.</p>
             {st.link && <a href={st.link} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-[#DDC98E] px-5 text-[14px] font-medium text-[#070707]">Connect my Telegram</a>}
           </>}
     </div>

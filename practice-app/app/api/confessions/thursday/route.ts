@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { telegramSecret } from "@/lib/telegram/secret";
+import { publishDueAnswers } from "@/lib/confessions-answers";
 import { loadWall } from "@/lib/confessions-wall";
 import { tellOwner } from "@/lib/telegram/owner";
 
@@ -8,6 +9,8 @@ import { tellOwner } from "@/lib/telegram/owner";
 export async function POST(req: Request) {
   const secret = telegramSecret();
   if (!secret || req.headers.get("x-sweep-secret") !== secret) return NextResponse.json({ ok: false }, { status: 401 });
+  // A second go, in case the night run missed: answers due today go in before the list is made.
+  await publishDueAnswers().catch((e) => console.error("due answers:", (e as Error).message));
   const { questions, answers } = await loadWall();
   const done = new Set(answers.map((a) => a.question_id));
   const open = questions

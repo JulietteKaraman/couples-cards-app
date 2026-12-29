@@ -95,12 +95,14 @@ async function onPrivateMessage(m: TgMessage) {
   const code = ownerCode();
   const said = (m.text || "").trim();
   if (code && said === `/start ${code}`) {
-    await saveOwner(dm);
-    await reply(dm, "Done. Every Thursday morning I'll send you the questions waiting for your answers in Scrumptious Confessions.");
+    const saved = await saveOwner(dm);
+    await reply(dm, saved
+      ? "Done, you're connected. I'll message you here when a new question comes in, every Monday about the week's confession, and every Thursday with the questions waiting for you."
+      : "That didn't save, so you're not connected yet. Please tell Claude.");
     return;
   }
   if (dm === (await ownerChatId())) {
-    await reply(dm, "This chat is for your Thursday reminders. Answer the questions at https://app.feelfullyyou.com/admin/confessions");
+    await reply(dm, "This chat is for your Scrumptious Confessions messages. Answer the questions at https://app.feelfullyyou.com/admin/confessions");
     return;
   }
 

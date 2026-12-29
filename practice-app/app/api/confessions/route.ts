@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { canSee, isAdmin, todayUK, userFromRequest } from "@/lib/drops-server";
 import { CONFESSION_CARDS as LAUNCH_CARDS, CONFESSION_STORIES as LAUNCH_STORIES } from "@/lib/content/scrumptious-confessions";
+import { tellOwnerNewQuestion } from "@/lib/telegram/owner";
 import { PEEK_DAYS, addDays, memberWeeks, shiftAll } from "@/lib/confessions-clock";
 
 // Scrumptious Confessions membership (specs/scrumptious-confessions-membership.md).
@@ -101,6 +102,7 @@ export async function POST(req: Request) {
       .select("id")
       .single();
     if (error) return NextResponse.json({ error: "Could not save" }, { status: 500 });
+    if (kind === "question") await tellOwnerNewQuestion();
     // The id goes back to that phone only, so it can show "I answered you" later. Still no name stored.
     return NextResponse.json({ ok: true, id: saved?.id ?? null });
   }
