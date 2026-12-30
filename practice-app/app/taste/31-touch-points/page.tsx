@@ -113,7 +113,7 @@ export default function TasteThirtyOneTouchPoints() {
         <p className="mt-7 text-[11px] uppercase tracking-[0.18em] text-[#DDC98E]">Free · about three minutes · for two</p>
         <h1 className="mt-2 font-display text-3xl font-light leading-tight sm:text-4xl">A free taste of 31 Touch Points</h1>
         <p className="mt-3 text-[17px] leading-relaxed text-[#cfc8bb]">
-          31 Touch Points is a month of small touch dates for two, on your phone. This is a free taste, called The Fruit: one strawberry, about three minutes. It&rsquo;s a free extra on top of the 31 days, not the start of them.
+          The 31 days are like this one: a few minutes, clothes on, a different Touch every day. This strawberry is a free extra, so you can feel it first.
         </p>
         <p className="mt-3 text-[17px] font-medium leading-relaxed text-[#f1ece2]">
           He leads. She receives. I&rsquo;ll talk you both through it.
@@ -224,15 +224,23 @@ export default function TasteThirtyOneTouchPoints() {
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(7,7,7,0.2)] via-[rgba(7,7,7,0.62)] to-[rgba(7,7,7,0.94)]" />
           <div className="relative flex min-h-[520px] flex-col justify-end p-7 text-left">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#DDC98E]">Next, for the two of you</p>
-            <h2 className={`${serif.className} mt-3 text-[44px] font-medium leading-[1.02] text-[#f1ece2]`}>31 <em className="text-[#DDC98E]">Touch Points.</em></h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">31 Touch Points is one small Touch a day, about three minutes, clothes on. Most days I talk you both through it, so there&rsquo;s nothing to read off the screen while you&rsquo;re trying to feel something.</p>
+            {/* 30 Dec 2026, Juliette + Alli (Creator Club): the free page sells. Locked real day names, one button. */}
+            <h2 className={`${serif.className} mt-3 text-[40px] font-medium leading-[1.04] text-[#f1ece2]`}>Now imagine <em className="text-[#DDC98E]">thirty-one of these.</em></h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#e6dfd1]">A different Touch every day for a month. A few minutes each, clothes on, and on most days I talk you both through it.</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {["The Kitchen Spin", "The Neck Kiss", "The Fabric Tease", "Don\u2019t Use Your Hands", "Greedy Hands", "Skin to Skin"].map((d) => (
+                <li key={d} className="rounded-full border border-[#DDC98E]/45 bg-[rgba(7,7,7,0.45)] px-3 py-1.5 text-[13px] text-[#f1ece2]">🔒 {d}</li>
+              ))}
+              <li className="px-1 py-1.5 text-[13px] text-[#DDC98E]">…and 25 more</li>
+            </ul>
+            <p className={`${serif.className} mt-5 text-[21px] italic leading-snug text-[#f1ece2]`}>The laughing comes back first. Then the wanting does.</p>
             <p className="mt-3 text-[15px] leading-relaxed text-[#e6dfd1]">£27, one payment. Do at least 21 of the 31 days. If it does nothing for you, email me between day 31 and day 60 and I&rsquo;ll refund your £27.</p>
             <a
               href={THIRTY_ONE}
               onClick={() => count("taster_31tp_click", 0)}
               className="mt-7 inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-7 text-[17px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]"
             >
-              Get 31 Touch Points · £27
+              I want 31 days of this · £27
             </a>
             <p className="mt-4 text-center text-[13px] text-[#cfc8bb]">On your own? The way in is <a href={ONE_TOUCH} className="underline underline-offset-2 text-[#DDC98E]">One Touch, £97</a>.</p>
           </div>
