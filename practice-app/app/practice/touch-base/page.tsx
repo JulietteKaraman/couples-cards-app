@@ -72,7 +72,7 @@ export default function TouchBasePage() {
         <h1 className="mt-3 font-display text-[42px] font-light leading-[1.05]">Touch Base®, the Anchor</h1>
         <p className="mt-4 text-lg text-[#a79f90]">A tiny gesture. A massive shift. Two minutes, no equipment.</p>
 
-        <FreeEmailGate freebie="touch-base">
+        <FreeEmailGate freebie="touch-base" skipFrom="gift">
         <a href="#try" className="mt-8 inline-flex items-center rounded-full bg-[#DDC98E] px-7 py-4 font-display text-lg font-medium text-[#1a1814]">
           Do it now →
         </a>
