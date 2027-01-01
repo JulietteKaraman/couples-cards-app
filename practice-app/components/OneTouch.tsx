@@ -359,9 +359,11 @@ export function OneTouchDay(props: {
   slug: string; day: number; title: string; videoId: string; transcript?: string; card: string | null;
   bonus?: { url: string; label: string; src?: string; poster?: string } | null; prompts: string[]; nextTitle?: string; alreadyDone: boolean;
   prevHref?: string; nextHref?: string;
+  // Day 7 only: show the one Touch Map card to people who do not already own it.
+  touchMapOffer?: boolean;
   onDone: () => Promise<void> | void;
 }) {
-  const { slug, day, title, videoId, transcript, card, bonus, prompts, nextTitle, alreadyDone, onDone, prevHref, nextHref } = props;
+  const { slug, day, title, videoId, transcript, card, bonus, prompts, nextTitle, alreadyDone, onDone, prevHref, nextHref, touchMapOffer } = props;
   const [step, setStep] = useState(0); // 0 arrive · 1 practice · 2 card · 3 done
   const [before, setBefore] = useLS<number | null>(`check-${slug}-before`, null);
   const [after, setAfter] = useLS<number | null>(`check-${slug}-after`, null);
@@ -464,6 +466,16 @@ export function OneTouchDay(props: {
                 <p className="text-[10px] uppercase tracking-[0.3em] text-[#DDC98E]">Tomorrow</p>
                 <p className="mt-2 font-display text-xl font-light">{nextTitle}</p>
                 <button onClick={() => icsFor(nextTitle, "https://app.feelfullyyou.com/practice/one-touch")} className="mt-4 rounded-full border border-[#DDC98E] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#DDC98E]">Remind me tomorrow</button>
+              </div>
+            ) : touchMapOffer ? (
+              // After day 7 there is no tomorrow, so this is the one next step (Juliette, 1 Jan 2027).
+              <div data-testid="touch-map-offer" className="mt-8 rounded-3xl border border-[#DDC98E]/60 bg-[rgba(13,53,53,0.45)] p-6 text-center shadow-[0_24px_60px_-30px_rgba(0,0,0,1)]">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#DDC98E]">Your next step</p>
+                <h3 className="mt-2 font-display text-[30px] font-light leading-tight">The Touch Map</h3>
+                <p className="mt-1 text-[14px] text-[#DDC98E]">£97 · normally £197</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-[#F6EFE0]/80">Learn to steer Touch until it lands. One place on the body a day, two Touches, my voice in your ear, and a map that colours itself in.</p>
+                <a href="https://buy.stripe.com/aFaaEWfSz916eu9bz70co2e?prefilled_promo_code=MAPFOR97" target="_blank" rel="noopener noreferrer"
+                  className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-6 text-[16px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]">Add The Touch Map · £97</a>
               </div>
             ) : null}
             <button onClick={() => go(0)} className="mt-6 block w-full rounded-full border border-[#DDC98E] py-3 text-xs uppercase tracking-[0.22em] text-[#DDC98E]">Do it again</button>

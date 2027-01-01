@@ -28,7 +28,7 @@ const shell = "min-h-screen bg-[#070707] text-[#F6EFE0]";
 
 function OneTouchEntryContent() {
   const slug = useParams().slug as string;
-  const { user } = useAuth();
+  const { user, entitledCollections, entitlementsReady } = useAuth();
   const [doneSlugs, setDoneSlugs] = useState<string[] | null>(null);
   const [lastDone, setLastDone] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -153,6 +153,8 @@ function OneTouchEntryContent() {
       prevHref={OT_DAY_LESSON[day - 1] ? `/practice/one-touch/${OT_DAY_LESSON[day - 1]}` : undefined}
       nextHref={nextSlug && (isAdmin || day + 1 <= unlockedThrough) ? `/practice/one-touch/${nextSlug}` : undefined}
       alreadyDone={!!doneSlugs?.includes(slug)}
+      // The Touch Map offer shows after day 7 only, once ownership is known, and never to someone who already has it.
+      touchMapOffer={day === 7 && entitlementsReady && !entitledCollections.includes("touch-map")}
       onDone={() => done(slug)}
     />
   );
