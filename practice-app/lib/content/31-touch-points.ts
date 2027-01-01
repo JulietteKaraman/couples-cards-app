@@ -48,7 +48,7 @@ import { PracticeCollection } from "./ten-touch-rituals";
 export const thirtyOneTouchPoints: PracticeCollection = {
   slug: "31-touch-points",
   title: "31 Touch Points",
-  subtitle: "A month of feeling touched again. Not all of it is physical.",
+  subtitle: "A month of feeling Touched again. Not all of it is physical.",
   // Corrected 1 Oct 2026. Juliette: "it should say, creator of the Touch Reset,
   // instead of the Beginning". The Touch Reset is her METHOD, the whole of what
   // she teaches. The Beginning is one programme inside it, so naming that as the

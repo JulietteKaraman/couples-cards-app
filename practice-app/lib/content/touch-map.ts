@@ -263,7 +263,7 @@ export function steerRecipeLine(placeLabel: string, steers: string[], answer: An
 export const touchMap = {
   slug: TM_SLUG,
   title: "The Touch Map",
-  subtitle: "Learn to steer touch until it lands. One place a day, two touches, my voice in your ear, and a map that colours itself in.",
+  subtitle: "Learn to steer Touch until it lands. One place a day, two Touches, my voice in your ear, and a map that colours itself in.",
   heroImage: "/touch-map/tile-shapeshifter.jpg",
   entries: AREAS,
 };

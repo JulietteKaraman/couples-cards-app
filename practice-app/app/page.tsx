@@ -266,7 +266,8 @@ function LibraryContent() {
               <h2 className="font-display mt-1 text-2xl font-light text-[#DDC98E]">Your programmes</h2>
             </div>
             <div className="grid gap-3">
-              {everJoined ? (
+              {/* Holiday Survival Kit retired 1 Jan 2027: only people who already have it (ever started Scrumptious Confessions) still see it. */}
+              {everJoined && (
                 <Tile
                   href={HOLIDAY_KIT_URL}
                   external
@@ -274,16 +275,6 @@ function LibraryContent() {
                   subtitle="Cards for the season: the drive there, the table, who isn't here."
                   heroImage="/offers/holiday-survival-kit.png"
                   note="Yours to keep · opens in the cards app"
-                />
-              ) : (
-                <Tile
-                  href="https://feelfullyyou.com/scrumptious-confessions-membership"
-                  external
-                  title="Holiday Survival Kit"
-                  subtitle="Cards for the season: the drive there, the table, who isn't here."
-                  heroImage="/offers/holiday-survival-kit.png"
-                  note="Yours to keep when you try Scrumptious Confessions free for 7 days"
-                  onClick={() => trackInterest("scrumptious-confessions", user?.email)}
                 />
               )}
               {memberOpen.filter((u) => u.title !== "Holiday Survival Kit" && !ownedPaid.some((c) => c.slug === u.deck)).map((u) => {
@@ -457,13 +448,11 @@ function LibraryContent() {
           <Tile
             href="/practice/yes-maybe-not-today"
             title="You May, You May Not"
-            subtitle="Know your yes and your no, touch by touch, for giving and receiving. About 15 minutes, free."
+            subtitle="Know your yes and your no, Touch by Touch, for giving and receiving. About 15 minutes, free."
             heroImage="/you-may/tile.jpg"
             note="Free practice"
           />
         </div>
-
-        {!hasAny && programmesBlock}
 
         {/* MORE WAYS IN. 24 Nov 2026 (Juliette): "the only way in is Scrumptious Confessions... not 5,000 things to
             choose from". Every programme opens inside the membership, month by month. No other paid tile here, ever. */}

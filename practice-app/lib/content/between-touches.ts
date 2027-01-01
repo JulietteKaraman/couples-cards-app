@@ -19,7 +19,7 @@ import { PracticeCollection } from "./ten-touch-rituals";
 export const betweenTouches: PracticeCollection = {
   slug: "between-touches",
   title: "Between Touches",
-  subtitle: "A guide to decoding unspoken needs, in life, in love, and in how we're being touched by life.",
+  subtitle: "A guide to decoding unspoken needs, in life, in love, and in how we're being Touched by life.",
   byline: "By Juliette Karaman, feelfullyyou.com",
   heroImage: "/between-touches/real/hero-night.jpg",
   theme: "dark",
