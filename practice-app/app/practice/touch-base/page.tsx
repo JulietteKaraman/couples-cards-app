@@ -108,7 +108,7 @@ export default function TouchBasePage() {
           <TryIt onSave={save} />
         </div>
 
-        {/* No paid door on this free page (27 Oct, Juliette): it ends on Tell me. */}
+        {/* 1 Jan 2027, Juliette: one paid door, One Touch. */}
         <Month log={log} />
 
         {/* Why it works, 27 Oct: her ask, "this needs to pop", each line on its own */}
@@ -139,6 +139,15 @@ export default function TouchBasePage() {
         <p className="mt-10 text-center font-display text-[24px] font-light leading-snug">
           The body follows the focus. Give it something worth finding.
         </p>
+
+        {/* One paid door, One Touch (1 Jan 2027, Juliette). Shows for everyone, ?from=gift included. */}
+        <div data-testid="one-touch-door" className="mt-10 rounded-[28px] border border-[#DDC98E]/60 bg-[#0D3535]/60 p-6 text-center shadow-[0_24px_60px_-30px_rgba(0,0,0,1)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em]" style={{ color: GOLD }}>If you&apos;d like more</p>
+          <h2 className="mt-3 font-display text-[28px] font-light leading-tight text-[#fefcfa]">From “it’s fine” to knowing exactly what makes you soften</h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#e6dfd1]">Touch Base® shows your body it’s safe to stay. One Touch is what comes next: seven days of me guiding you through your own hands, fifteen minutes a day. No partner needed, nothing to get right.</p>
+          <p className="mt-3 text-[15px] text-[#cfc8bb]">£97, one payment, yours to keep.</p>
+          <a href="https://feelfullyyou.com/one-touch?src=app-touch-base" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-6 text-[16px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]">I’m ready to feel it</a>
+        </div>
 
         <TellMe line="I just did Touch Base. What came up for me: " />
         </FreeEmailGate>

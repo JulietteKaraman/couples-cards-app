@@ -238,10 +238,6 @@ function EndScreen({ iam, withWho, onWith }: { iam: Iam | ""; withWho: With | ""
           onClick={() => countYmnt("ymnt_buy_click", { iam: iam || undefined })}
         />
       )}
-      <p className="mt-5 text-center text-[14px] leading-relaxed text-[#a79f90]">
-        When you want your whole body mapped, that&apos;s{" "}
-        <a href={TOUCH_MAP_URL} className="text-[#DDC98E] underline underline-offset-4">The Touch Map</a>.
-      </p>
       <p className="mt-3 text-center">
         <button type="button" onClick={() => onWith(solo ? "couple" : "solo")} className="min-h-[44px] text-[13px] text-[#a79f90] underline underline-offset-4">
           {solo ? "Doing this with a partner?" : "Doing this on your own?"}
