@@ -513,8 +513,7 @@ const finalWords: PracticeEntry = {
   title: "The Final Words, for Now",
   eyebrow: "You're in the perfect place for your next step",
   kind: "closing",
-  image: "/reboot-kit/final-words.png",
-  imageAlt: "Touch Audit, the real closing banner from the kit",
+  // 1 Jan 2027: the old banner here was the Touch Audit ad (retired), so the page has no top image.
   imageSide: "left",
   body: [
     { kind: "p", text: "Something in you knew. There has to be more than this: **more warmth, presence, and honest connection.**" },
@@ -525,19 +524,17 @@ const finalWords: PracticeEntry = {
     { kind: "p", text: "That alone changes everything." },
     { kind: "p", text: "If you're feeling the gentle hum, that \"yes\" to more, **you're in the perfect place for your next step.**" },
     { kind: "p", text: "It's about learning to recognise the spark in everyday moments: a lingering touch.", emphasis: "accent" },
+    // 1 Jan 2027: the Touch Audit is retired. The kit now ends on ONE card, 31 Touch Points.
+    { kind: "p", text: "This kit is the talking side of being close.", emphasis: "bold" },
+    { kind: "p", text: "31 Touch Points adds one small Touch a day, so the words you found here have a practice to go with them." },
     {
-      kind: "why",
-      lines: [
-        { text: "Your next invitation: the Touch Audit.", emphasis: "bold" },
-        { text: "Connection builds slowly, through presence meeting presence." },
-        { text: "These prompts are designed to invite you back into yourself, one breath, one truth, one felt moment at a time." },
-        { text: "When something stirs, a tightness in your throat, a subtle ache under your ribs, a recognition that your body trusts this work enough to soften, you do not need to walk it alone." },
-      ],
+      kind: "nextCard",
+      image: "/31-touch-points/hero.jpg",
+      title: "31 Touch Points",
+      line: "31 days back to each other, through touch, fun and play. One small practice a day, in the app. £27.",
+      href: "https://feelfullyyou.com/31-touch-points?src=app-reboot-kit",
+      cta: "Get 31 Touch Points \u00b7 \u00a327 \u2192",
     },
-    { kind: "p", text: "The Touch Audit is a 30 minute private space to pause, breathe, let what is rising have space to be named, practise truth in connection rather than isolation, and feel the difference between performing intimacy and receiving it." },
-    { kind: "p", text: "We will Touch Base, sit in presence, and follow sensation rather than strategy. You leave with clarity, softness, and your feet back inside your life, not outside watching yourself live it." },
-    { kind: "p", text: "If your body exhales at the idea of that, follow it." },
-    { kind: "link", text: "Book your Touch Audit →", href: "https://tidycal.com/juliette2/in-touch-audit" },
     { kind: "p", text: "If you prefer to listen, to stay in this yes frequency, tune into The Scrumptious Woman® Podcast. Stories. Secrets. Sensual truths that bring you closer to yourself." },
     { kind: "quote", text: "You are only just beginning. I'm excited for you." },
     { kind: "signature", src: "/reboot-kit/signature.png", alt: "Love Always, Juliette (signature)" },

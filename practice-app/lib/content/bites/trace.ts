@@ -18,6 +18,30 @@ export const BITE = {
   "checkinStep": "do",
   "doneLine": "Let it be quiet. Do not fill it.",
   "doorImg": "/the-full-stop/up-31tp.jpg",
+  // 1 Jan 2027: ONE end card, split by Juliette's couple / on-my-own rule (same copy as You May's offer).
+  "endSplit": {
+    "ask": "Doing this with a partner, or on your own?",
+    "couple": {
+      "label": "With a partner",
+      "img": "/31-touch-points/ja-pool-foreheads.jpg",
+      "alt": "Juliette and Alex holding each other",
+      "title": "31 Touch Points",
+      "line": "A month of small touch dates for the two of you. One short audio a day, starting at three minutes, on your phone.",
+      "href": "https://feelfullyyou.com/31-touch-points?src=app-trace",
+      "cta": "Get 31 Touch Points · £27",
+      "guarantee": "Do 21 of the 31 days. If it wasn't for you, ask for your money back between day 31 and day 60."
+    },
+    "solo": {
+      "label": "On my own",
+      "img": "/offers/sales/one-touch.jpg",
+      "alt": "One Touch",
+      "title": "One Touch",
+      "line": "Seven days of guided touch, just you. Your own hands, your own body, your own pace.",
+      "href": "https://feelfullyyou.com/one-touch?src=app-trace",
+      "cta": "Get One Touch · £97",
+      "guarantee": "Not for you? Email me within 2 days of starting and I'll refund 90% of what you paid."
+    }
+  },
   "steps": [
     {
       "id": "what",

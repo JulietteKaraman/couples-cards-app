@@ -23,21 +23,13 @@ export const AUDIO = {
 };
 
 // The one door, 4 Nov 2026 (Juliette: "Yes, build it"). The waitlist comes later, by email.
-// Already Her price, 16 Nov 2026 (Juliette: "do both, cards first, then the sacred no at 7"):
-// the same £17 link with the £10-off code LETHERLAND (Stripe coupon, ends 12 Dec 2026 23:59).
-// After 12 Dec, set back to "https://feelfullyyou.com/sacred-no" and the button back to £17.
-// 18 Nov 2026, Juliette: The Sacred No goes back to £55 ("everything should be cheap... it just actually doesn't work").
-// The £17 link is switched off; the £7 Already Her deal ends with it. New £55 link, no code.
-// 18 Nov 2026, Juliette: "I think I will make it 17 for them". Already Her price: the £55 link with code
-// LETHERLAND17 (£38 off, The Sacred No only, ends 12 Dec 2026 23:59). After 12 Dec, drop the code and set the button to £55.
-// 18 Nov 2026, Juliette: "what needs to happen for all of this to happen automatically". The switch is by date:
-// until the end of Sat 12 Dec (UK time, which is UTC in December) the button carries the code and says £17;
-// from Sun 13 Dec it is the plain £55 link. The Stripe code also stops working on its own at the same moment.
+// The Sacred No is £55, plain link, no code (Juliette, 18 Nov 2026). The £17 Already Her deal
+// (code LETHERLAND17) ended 12 Dec 2026 and was removed from the app on 1 Jan 2027.
+// LHL_OFFER_ENDS still switches the Confessions door below (Kate's bundle, LETHERLAND).
 export const LHL_OFFER_ENDS = "2026-12-13T00:00:00Z";
 export const DOOR_URL_FULL = "https://buy.stripe.com/8x28wO8q79161HndHf0co2A";
-export const DOOR_URL_OFFER = DOOR_URL_FULL + "?prefilled_promo_code=LETHERLAND17";
 export function lhlOfferOn(now: Date = new Date()) { return now < new Date(LHL_OFFER_ENDS); }
-export const DOOR_URL = lhlOfferOn() ? DOOR_URL_OFFER : DOOR_URL_FULL;
+export const DOOR_URL = DOOR_URL_FULL;
 export const DIR = "/let-her-land";
 // Second door, 15 Nov 2026 (Juliette: "best upsell is scrumptious confessions... a taster of that in the app").
 // 20 Nov 2026: Confessions is open (£111/month, 7 days free), so the door goes to the membership page.
@@ -137,7 +129,6 @@ export const COPY = {
   doorTitle: "The Sacred No",
   doorLine: "You've said yes when your body whispered no. You're no longer available for that.",
   doorAfterJournal: "You've just written what you're stopping. These seven days teach your body to hold that no.",
-  doorButton: "Start it for £17 · usually £55 →",
   doorButtonFull: "Start it for £55 →",
   // ---- 21 Nov 2026 rebuild: one page per part ----
   landHead: "The Visibility Hypnosis & Attunement · 17 minutes",

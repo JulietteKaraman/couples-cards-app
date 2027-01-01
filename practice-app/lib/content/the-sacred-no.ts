@@ -1,4 +1,4 @@
-// The Sacred No, £17. Moved into the app 17 Oct 2026 (specs/sacred-no-in-app.md).
+// The Sacred No, £55 (launched at £17). Moved into the app 17 Oct 2026 (specs/sacred-no-in-app.md).
 //
 // Source of truth for the videos: feelfullyyou-site/sacred-no-members.html,
 // the old password page. Its nine Google Drive iframes were read in page

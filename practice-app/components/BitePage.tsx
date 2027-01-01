@@ -31,7 +31,10 @@ type Block =
   | { type: "appDemo" }
   | { type: "appTour"; screens: (PhotoB & { caption: string })[] };
 type Step = { id: string; name: string; photo?: PhotoB; blocks: Block[] };
-export type Bite = { slug: string; short: string; title: string; line: string; meta: string; hero: PhotoB; me: string; checkinStep: string; doneLine: string; doorImg: string; doors?: { href: string; title: string; line: string; price: string; img: string }[]; steps: Step[] };
+export type Bite = { slug: string; short: string; title: string; line: string; meta: string; hero: PhotoB; me: string; checkinStep: string; doneLine: string; doorImg: string; doors?: { href: string; title: string; line: string; price: string; img: string }[]; endSplit?: EndSplit; steps: Step[] };
+type SplitSide = { label: string; img: string; alt: string; title: string; line: string; href: string; cta: string; guarantee: string };
+// One end card with a couple / on-my-own split, the same card as You May's offer (1 Jan 2027).
+type EndSplit = { ask: string; couple: SplitSide; solo: SplitSide };
 type Sitting = { at: string; feel?: string };
 
 const EYEBROW = "text-[11px] font-medium uppercase tracking-[0.2em] text-[#DDC98E]";
@@ -396,6 +399,29 @@ function BlockView({ b, active }: { b: Block; active: boolean }) {
   }
 }
 
+function EndSplitCard({ e }: { e: EndSplit }) {
+  const [who, setWho] = useState<"couple" | "solo">("couple");
+  const o = who === "couple" ? e.couple : e.solo;
+  const pill = (on: boolean) => `min-h-[44px] rounded-full border px-3 text-[14px] transition ${on ? "border-[#DDC98E] bg-[#DDC98E] text-[#070707]" : "border-[#DDC98E]/40 text-[#DDC98E]"}`;
+  return (
+    <div data-testid="end-split" className="mt-10 overflow-hidden rounded-[28px] border border-[#DDC98E]/60 bg-[#0D3535]/60 shadow-[0_24px_60px_-30px_rgba(0,0,0,1)]">
+      <Image src={o.img} alt={o.alt} width={1000} height={1000} className="h-[220px] w-full object-cover object-[50%_30%]" />
+      <div className="p-6 text-center">
+        <p className={EYEBROW}>Your next step</p>
+        <p className="mt-3 text-[14px] text-[#cfc8bb]">{e.ask}</p>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button type="button" aria-pressed={who === "couple"} onClick={() => setWho("couple")} className={pill(who === "couple")}>{e.couple.label}</button>
+          <button type="button" aria-pressed={who === "solo"} onClick={() => setWho("solo")} className={pill(who === "solo")}>{e.solo.label}</button>
+        </div>
+        <h2 className="mt-5 font-display text-[34px] font-light leading-tight text-[#fefcfa]">{o.title}</h2>
+        <p className="mt-2 text-[16px] leading-relaxed text-[#e6dfd1]">{o.line}</p>
+        <a href={o.href} data-testid={who === "couple" ? "offer-31tp" : "offer-one-touch"} className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#DDC98E] px-6 text-[16px] font-semibold text-[#070707] transition hover:bg-[#EEDE80]">{o.cta}</a>
+        <p className="mt-4 text-[13px] leading-relaxed text-[#cfc8bb]">{o.guarantee}</p>
+      </div>
+    </div>
+  );
+}
+
 function Dots({ sittings }: { sittings: Sitting[] }) {
   return (
     <div className="mt-6">
@@ -534,7 +560,9 @@ export default function BitePage({ bite }: { bite: Bite }) {
               </div>
             )}
 
-            {i === STEPS.length - 1 && (
+            {i === STEPS.length - 1 && bite.endSplit && <EndSplitCard e={bite.endSplit} />}
+
+            {i === STEPS.length - 1 && !bite.endSplit && (
               <>
                 <p className="kicker" style={{ marginTop: 36 }}>Keep going</p>
                 {(bite.doors ?? [{ href: "https://feelfullyyou.com/31-touch-points", title: "31 Touch Points", line: "31 days back to each other, through touch, fun and play. One small practice a day, in the app.", price: "£27", img: bite.doorImg }]).map((d) => (

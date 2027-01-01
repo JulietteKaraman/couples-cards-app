@@ -9,7 +9,7 @@ export const COLLECTION_DECK_TYPES: Record<string, string> = {
   "between-touches": "between-touches",
   "communication-reboot-kit": "communication-reboot-kit",
   "members-app": "members-app",
-  // The Sacred No, £17, moved into the app 17 Oct 2026 (specs/sacred-no-in-app.md R6).
+  // The Sacred No, £55 (it launched at £17), moved into the app 17 Oct 2026 (specs/sacred-no-in-app.md R6).
   "the-sacred-no": "sacred-no",
   // One Touch, £97, moved into the app 27 Oct 2026.
   "one-touch": "one-touch",
@@ -54,7 +54,8 @@ export const PRICE_ID_TO_DECK_TYPE: Record<string, string> = {
   price_1TnwwmCCw18geY15egD5h7Fr: "communication-reboot-kit", // Communication Reboot Kit, £37 (live Payment Link, communication-reboot-kit.html)
   price_1TqqcmCCw18geY15FjLGqM2q: "communication-reboot-kit", // Communication Reboot Kit, £17 (When She Goes Quiet offer). Was missing until 29 Oct 2026, so £17 buyers could not get in.
   price_1U2uFbCCw18geY156WA0jb05: "members-app", // Members App, £77/month recurring — created 10 Aug 2026, spec R10
-  // The Sacred No, £17 (sacred-no-in-app spec R13). Same line as
+  // The Sacred No (sacred-no-in-app spec R13). This price id is the old £17 launch price, kept so
+  // every past £17 buyer still gets in; the current price is £55. Same line as
   // PRACTICE_APP_DECK_TYPES in the site webhook. The live payment link,
   // plink_1UD0gtCCw18geY15E6gj9XGx, is matched by payment link there.
   price_1UD0f6CCw18geY15BCSTDIlW: "sacred-no",
